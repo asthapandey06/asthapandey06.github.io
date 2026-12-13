@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Business Site Samples</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: animated hero, auto-playing carousel of 3 sample sites, live booking demo, review marquee, CTA */
+:root{--bg:#0c1311;--fg:#eaf3ef;--mut:#9db0a8;--line:#24332e;--card:#14201c;--acc:#2fd1a8;--acc2:#ffb547;--ink:#06231c}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f8f6;--fg:#10201a;--mut:#51655d;--line:#d4e0da;--card:#fff;--acc:#0b8a6c;--acc2:#d97706;--ink:#fff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f4f8f6;--fg:#10201a;--mut:#51655d;--line:#d4e0da;--card:#fff;--acc:#0b8a6c;--acc2:#d97706;--ink:#fff;color-scheme:light}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:hidden;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:auto;display:grid;gap:36px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;text-wrap:balance;margin:0}
+.mut{color:var(--mut)}.small{font-size:.8rem}
+/* hero */
+.hero{position:relative;padding:36px 20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.hero::before,.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(60px);opacity:.35;animation:drift 9s ease-in-out infinite alternate}
+.hero::before{background:var(--acc);left:-60px;top:-80px}
+.hero::after{background:var(--acc2);right:-60px;bottom:-100px;animation-delay:-4s}
+@keyframes drift{to{transform:translate(70px,40px) scale(1.2)}}
+.hero>*{position:relative;z-index:1}
+h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.1}
+.type{color:var(--acc);border-right:3px solid var(--acc);padding-right:4px;animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero p{max-width:60ch;margin:14px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:120px}
+.stat b{display:block;font:700 1.6rem "Space Grotesk",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+/* carousel */
+.car{display:grid;gap:14px}
+.stage{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);height:420px}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(40px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none;display:grid;grid-template-rows:auto 1fr}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+.url{margin-left:10px;font-size:.75rem;color:var(--mut);background:var(--card);padding:3px 10px;border-radius:99px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;padding:20px;align-items:center;min-height:0}
+.site h3{font-size:clamp(1.3rem,3.6vw,2rem);line-height:1.15;margin:6px 0 10px}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--acc2);font-weight:600}
+.btn{display:inline-block;background:var(--acc);color:var(--ink);font-weight:700;border-radius:8px;padding:10px 16px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.art{height:100%;min-height:160px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden}
+.a1{background:linear-gradient(135deg,#0b6b57,#2fd1a8)}.a2{background:linear-gradient(135deg,#7a3b00,#ffb547)}.a3{background:linear-gradient(135deg,#1c3b7a,#6aa5ff)}
+.art svg{width:70%;max-width:220px;overflow:visible}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.spin{transform-origin:center;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;background:#fff;color:#10201a;border-radius:99px;padding:5px 12px;font-size:.75rem;font-weight:600;box-shadow:0 6px 18px #0004;animation:chip 4s ease-in-out infinite}
+.chip.c1{top:14px;left:14px}.chip.c2{bottom:16px;right:14px;animation-delay:-2s}
+@keyframes chip{50%{transform:translateY(-8px)}}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dot{width:34px;height:6px;border-radius:9px;background:var(--line);border:0;padding:0;cursor:pointer;position:relative;overflow:hidden}
+.dot.on::after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:left;animation:fill var(--t,5s) linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nav{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.label{margin-left:auto}
+/* live booking demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);align-items:center}
+.form{display:grid;gap:10px}
+.field{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:42px;font-size:.92rem}
+.field small{display:block;color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+.caret::after{content:"|";animation:caret2 .8s steps(1) infinite;color:var(--acc)}
+@keyframes caret2{50%{opacity:0}}
+.phone{justify-self:center;width:230px;max-width:100%;border:3px solid var(--line);border-radius:26px;padding:16px 12px;background:var(--bg);display:grid;gap:10px;min-height:250px;align-content:start}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.82rem;transform:translateY(16px) scale(.95);opacity:0;transition:.5s}
+.msg.show{transform:none;opacity:1}
+.msg b{color:var(--acc)}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding-block:14px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:mq 32s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;width:280px;font-size:.88rem}
+.rev .st{color:var(--acc2);letter-spacing:2px}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;transition:transform .25s,border-color .25s}
+.f:hover{transform:translateY(-6px);border-color:var(--acc)}
+.f h3{font-size:1.05rem;margin-bottom:4px}
+.cta{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card);display:grid;gap:10px}
+a{color:var(--acc)}
+@media (max-width:640px){.site,.demo{grid-template-columns:1fr}.stage{height:560px}.art{min-height:130px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.track{transform:none}.mq{overflow-x:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <span class="tag">Website samples for local businesses</span>
+  <h1>Websites that bring in <span class="type" id="type"></span></h1>
+  <p class="mut">Below are example designs with real motion: online booking, instant quote forms and tap-to-call. Business names, numbers and reviews are invented for illustration. They are not real clients.</p>
+  <div class="stats">
+    <div class="stat"><b data-n="7">0</b><span class="small mut">days to launch</span></div>
+    <div class="stat"><b data-n="2">0</b><span class="small mut">minutes to send a quote</span></div>
+    <div class="stat"><b data-n="100">0</b><span class="small mut">% mobile friendly</span></div>
+  </div>
+</section>
+
+<section class="car" aria-label="Sample websites">
+  <div class="stage" id="stage">
+    <div class="slide on"><div class="chrome"><i></i><i></i><i></i><span class="url">harbourphysio.example (sample)</span></div>
+      <div class="site"><div><span class="tag">Physio clinic</span><h3>Feel better. Book in 30 seconds.</h3><p class="mut small">Pick a service, pick a time, done. The clinic gets an email and a text.</p><button class="btn pulse">Book appointment</button></div>
+      <div class="art a1"><svg viewBox="0 0 120 120" class="float"><circle cx="60" cy="60" r="44" fill="none" stroke="#fff" stroke-width="6" opacity=".4"/><path d="M60 30v60M30 60h60" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg><span class="chip c1">Next slot: Tue 10:30</span><span class="chip c2">★ 4.9 (120 reviews)</span></div></div></div>
+    <div class="slide"><div class="chrome"><i></i><i></i><i></i><span class="url">northlineheating.example (sample)</span></div>
+      <div class="site"><div><span class="tag">Plumbing and heating</span><h3>Boiler down? Quote in two minutes.</h3><p class="mut small">Describe the problem, add a photo, get a call back fast. Tap-to-call on every page.</p><button class="btn pulse">Get a quote</button></div>
+      <div class="art a2"><svg viewBox="0 0 120 120"><g class="spin"><circle cx="60" cy="60" r="26" fill="none" stroke="#fff" stroke-width="8"/><path d="M60 14v16M60 90v16M14 60h16M90 60h16M27 27l11 11M82 82l11 11M27 93l11-11M82 38l11-11" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g></svg><span class="chip c1">24/7 callout</span><span class="chip c2">Quote sent in 2 min</span></div></div></div>
+    <div class="slide"><div class="chrome"><i></i><i></i><i></i><span class="url">meadowpark.example (sample)</span></div>
+      <div class="site"><div><span class="tag">Accountancy</span><h3>Tell us what you need. We call you.</h3><p class="mut small">Clear service pages, real reviews and a free intro call button.</p><button class="btn pulse">Book a free call</button></div>
+      <div class="art a3"><svg viewBox="0 0 120 120" class="float"><rect x="18" y="62" width="18" height="40" rx="3" fill="#fff" opacity=".9"><animate attributeName="height" values="10;40;10" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="92;62;92" dur="3s" repeatCount="indefinite"/></rect><rect x="50" y="40" width="18" height="62" rx="3" fill="#fff"><animate attributeName="height" values="30;62;30" dur="3s" begin=".4s" repeatCount="indefinite"/><animate attributeName="y" values="72;40;72" dur="3s" begin=".4s" repeatCount="indefinite"/></rect><rect x="82" y="22" width="18" height="80" rx="3" fill="#fff" opacity=".8"><animate attributeName="height" values="40;80;40" dur="3s" begin=".8s" repeatCount="indefinite"/><animate attributeName="y" values="62;22;62" dur="3s" begin=".8s" repeatCount="indefinite"/></rect></svg><span class="chip c1">Free intro call</span><span class="chip c2">Self-assessment · Payroll</span></div></div></div>
+  </div>
+  <div class="ctrl"><button class="nav" id="prev" aria-label="Previous sample">‹</button><button class="dot on" aria-label="Sample 1"></button><button class="dot" aria-label="Sample 2"></button><button class="dot" aria-label="Sample 3"></button><button class="nav" id="next" aria-label="Next sample">›</button><span class="small mut label" id="lbl">Harbour Physio (sample)</span></div>
+</section>
+
+<section>
+  <h2 style="margin-bottom:12px">What a customer sees, and what you get</h2>
+  <div class="demo">
+    <div class="form" aria-hidden="true">
+      <div class="field"><small>Service</small><span id="f1"></span></div>
+      <div class="field"><small>Day and time</small><span id="f2"></span></div>
+      <div class="field"><small>Name and phone</small><span id="f3"></span></div>
+      <button class="btn" id="send" tabindex="-1">Request appointment</button>
+    </div>
+    <div class="phone" aria-hidden="true"><span class="small mut">Clinic phone</span>
+      <div class="msg" id="m1"><b>New booking request</b><br>Sports massage<br>Tue 10:30</div>
+      <div class="msg" id="m2"><b>Email sent</b><br>Confirmation to the patient</div></div>
+  </div>
+  <p class="small mut">Animated demo with example data.</p>
+</section>
+
+<div class="mq" aria-label="Example reviews"><div class="track" id="track"></div></div>
+
+<section class="feat">
+  <div class="f"><h3>Online booking</h3><p class="mut small">Clients book without phoning. Requests land in your inbox and on your phone.</p></div>
+  <div class="f"><h3>Quote forms</h3><p class="mut small">Photo upload and postcode check, so you can price jobs faster.</p></div>
+  <div class="f"><h3>Fast on mobile</h3><p class="mut small">Most local searches happen on a phone. Pages load quickly and buttons are easy to tap.</p></div>
+  <div class="f"><h3>Found on Google</h3><p class="mut small">Service pages, review links and a Google Business profile that match your site.</p></div>
+</section>
+
+<section class="cta"><h2>Want one for your business?</h2>
+<p class="mut">Fixed-price websites in about a week. I send a free mock-up first, and you only continue if you like it. I also build integrations with HubSpot, Shopify, WooCommerce and Dynamics 365.</p>
+<p>Astha P. Shukla · <a href="https://asthapandey06.github.io">asthapandey06.github.io</a> · <a href="https://github.com/asthapandey06">github.com/asthapandey06</a></p></section>
+</main>
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // typing headline
+  var words=['more bookings','more calls','more quotes','happy clients'],wi=0,ci=0,del=false,el=document.getElementById('type');
+  function tick(){var w=words[wi];if(rm){el.textContent=w;return}
+    el.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(tick,80)}
+    else if(!del){del=true;setTimeout(tick,1400)}
+    else if(ci>0){ci--;setTimeout(tick,40)}
+    else{del=false;wi=(wi+1)%words.length;setTimeout(tick,300)}}
+  el.textContent=words[0];ci=words[0].length;tick();
+  // counters
+  document.querySelectorAll('[data-n]').forEach(function(n){var t=+n.dataset.n;if(rm){n.textContent=t;return}
+    var s=null;function f(ts){s=s||ts;var p=Math.min((ts-s)/1400,1);n.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});
+  // carousel
+  var slides=[].slice.call(document.querySelectorAll('.slide')),dots=[].slice.call(document.querySelectorAll('.dot')),
+      names=['Harbour Physio (sample)','Northline Heating (sample)','Meadow & Park Accountants (sample)'],i=0,timer;
+  function show(n){i=(n+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    dots.forEach(function(d,k){d.classList.remove('on');if(k===i){void d.offsetWidth;d.classList.add('on')}});
+    document.getElementById('lbl').textContent=names[i];restart()}
+  function restart(){clearInterval(timer);if(!rm)timer=setInterval(function(){show(i+1)},5000)}
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  dots.forEach(function(d,k){d.onclick=function(){show(k)}});
+  restart();
+  // booking demo loop
+  function type(id,txt,cb){var e=document.getElementById(id),k=0;e.className='caret';
+    (function s(){e.textContent=txt.slice(0,k);if(k++<txt.length)setTimeout(s,rm?0:45);else{e.className='';cb&&setTimeout(cb,300)}})()}
+  function loop(){['f1','f2','f3'].forEach(function(x){document.getElementById(x).textContent=''});
+    ['m1','m2'].forEach(function(x){document.getElementById(x).classList.remove('show')});
+    var b=document.getElementById('send');b.classList.remove('pulse');
+    type('f1','Sports massage',function(){type('f2','Tuesday, 10:30',function(){type('f3','Sam Taylor, 0400 000 000',function(){
+      b.classList.add('pulse');setTimeout(function(){document.getElementById('m1').classList.add('show');
+      setTimeout(function(){document.getElementById('m2').classList.add('show');setTimeout(loop,3500)},900)},900)})})})}
+  loop();
+  // review marquee
+  var revs=[['Booked in under a minute. Brilliant.','Sam T.'],['Quote came back the same day.','Priya K.'],['Easy to use on my phone.','Dan R.'],['Friendly and quick, will use again.','Mia L.'],['Found them on Google, booked online.','Chris O.']];
+  var h='';for(var r=0;r<2;r++)revs.forEach(function(v){h+='<div class="rev"><div class="st">★★★★★</div>“'+v[0]+'”<div class="small mut">'+v[1]+' · example review</div></div>'});
+  document.getElementById('track').innerHTML=h;
+})();
+</script>
+
+</body>
+</html>
