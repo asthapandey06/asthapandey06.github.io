@@ -21,7 +21,9 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-model-viewer{width:100%;height:100%;display:block;--poster-color:transparent;--progress-bar-color:var(--teal);--progress-bar-height:2px}
+model-viewer{width:100%;height:100%;display:block;--poster-color:transparent;--progress-bar-height:0px}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pimg.off{display:none}
 /* top */
 .annc{background:var(--teal2);color:#e9f1f3;font-size:13px;text-align:center;padding:8px 16px}
 .annc b{font-weight:600;color:#fff}
@@ -36,6 +38,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdro
 .icons{display:flex;gap:6px;justify-content:flex-end;align-items:center}
 .ib{position:relative;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
 .ib:hover{background:var(--soft)}
+.ib b[hidden]{display:none}
 .ib b{position:absolute;top:4px;right:2px;background:var(--ink);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .search{display:none;border-top:1px solid var(--line);padding:14px 0}
 .search.on{display:block}
@@ -83,6 +86,7 @@ select{border:1px solid var(--line);background:#fff;border-radius:40px;padding:8
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px 22px}
 .card{cursor:pointer;position:relative}
 .card .ph{background:var(--soft);aspect-ratio:4/4.4;position:relative;overflow:hidden}
+.card .ph model-viewer,.cat model-viewer{position:relative;z-index:1}
 .card .ph model-viewer{pointer-events:none;transition:transform .5s}
 .card:hover .ph model-viewer{transform:scale(1.04)}
 .card .tg{position:absolute;left:12px;top:12px;background:#fff;font-size:12px;font-weight:600;padding:3px 10px;z-index:2}
@@ -110,6 +114,7 @@ select{border:1px solid var(--line);background:#fff;border-radius:40px;padding:8
 .crumb button:hover{color:var(--ink);text-decoration:underline}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:48px}
 .gal{position:sticky;top:120px}
+.viewer model-viewer{position:relative;z-index:1}
 .viewer{background:linear-gradient(180deg,#f3f0ec 0 70%,#e6e0d9 100%);aspect-ratio:1/.9;position:relative}
 .vctl{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px;z-index:3}
 .vctl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
@@ -227,6 +232,8 @@ footer .logo{color:#fff}
 .fbot{border-top:1px solid #2e2c31;margin-top:40px;padding-top:20px;display:grid;gap:8px;font-size:12.5px;color:#8f8b94}
 .fbot a{color:#c9c6cd}
 .ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;font-weight:600;color:#4a474e;background:rgba(255,255,255,.85);padding:7px 14px;border-radius:20px;pointer-events:none;z-index:2;white-space:nowrap}
+.ld.off,.no3d .ld,.no3d model-viewer,.no3d .vctl,.no3d .vhint,.no3d .angles{display:none!important}
+.no3d .pimg{display:block!important}
 .ld.off{display:none}
 .ld.bad{color:var(--bad);white-space:normal;text-align:center;width:80%}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;padding:12px 22px;font-weight:600;font-size:14px;z-index:80;opacity:0;transition:.25s;pointer-events:none}
@@ -264,8 +271,8 @@ footer .logo{color:#fff}
       <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-open="sofa">Shop the Aurelia sofa</button><button class="btn lt" data-go="shop" data-cat="all">Explore the collection</button></div>
     </div>
     <div class="hstage">
-      <model-viewer id="heroMv" src="models/GlamVelvetSofa.glb" alt="3D model of the Aurelia velvet sofa" camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="10deg" shadow-intensity="1.2" shadow-softness=".8" exposure="1.1" environment-image="neutral" camera-orbit="30deg 78deg auto" field-of-view="26deg" interaction-prompt="none" touch-action="pan-y"></model-viewer>
-      <span class="ld">Loading 3D view…</span><span class="hnote">Live 3D · drag to turn</span>
+      <model-viewer id="heroMv" style="position:relative;z-index:1" src="models/GlamVelvetSofa.glb" alt="3D model of the Aurelia velvet sofa" camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="10deg" shadow-intensity="1.2" shadow-softness=".8" exposure="1.1" environment-image="neutral" camera-orbit="30deg 78deg auto" field-of-view="26deg" interaction-prompt="none" touch-action="pan-y"></model-viewer>
+      <img class="pimg" src="posters/sofa.webp" alt=""><span class="ld">Loading 3D view…</span><span class="hnote">Live 3D · drag to turn</span>
     </div>
   </div></div>
   <div class="trust"><div class="wrap">
@@ -308,7 +315,7 @@ footer .logo{color:#fff}
         <model-viewer id="pMv" alt="3D product view" camera-controls auto-rotate auto-rotate-delay="4000" rotation-per-second="12deg" shadow-intensity="1.2" shadow-softness=".8" exposure="1.1" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" touch-action="pan-y" interaction-prompt="auto" field-of-view="28deg">
           <button slot="ar-button" class="arbtn"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>View in your room</button>
         </model-viewer>
-        <div class="dim" id="dim"></div><span class="ld" id="pLd">Loading 3D view…</span>
+        <div class="dim" id="dim"></div><img class="pimg" id="pImg" alt=""><span class="ld" id="pLd">Loading 3D view…</span>
         <div class="vctl">
           <button id="zin" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
           <button id="zout" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -359,10 +366,10 @@ footer .logo{color:#fff}
 const P=[
  {id:'sofa',name:'Aurelia velvet sofa',cat:'Seating',price:48900,mrp:56900,stock:4,tag:'Bestseller',file:'GlamVelvetSofa',orbit:'30deg 78deg auto',dims:'214 W × 92 D × 84 H cm',seat:'Seat height 44 cm',desc:'A three-seater with deep seats, a channel-tufted back and soft performance velvet that brushes clean. Solid hardwood frame with brass-finish legs.',mat:['Performance velvet, 380 GSM','Solid hardwood frame','High-resilience foam with fibre wrap','Brass-finish steel legs'],v:[['Champagne','#d9c3a0'],['Navy','#26324f'],['Gray','#8b8d90'],['Black','#26262a'],['Pale Pink','#e8bcb9']]},
  {id:'lounge',name:'Mira lounge chair',cat:'Seating',price:18500,mrp:18500,stock:7,tag:'New',file:'SheenChair',orbit:'28deg 76deg auto',dims:'78 W × 80 D × 76 H cm',seat:'Seat height 42 cm',desc:'A rounded velvet chair on a slim oak frame. Made for reading corners and bedrooms.',mat:['Cotton velvet','Solid oak frame','Pocket springs and foam'],v:[['Mango Velvet','#e39b2b'],['Peacock Velvet','#1f5d6b']]},
- {id:'damask',name:'Rani damask armchair',cat:'Seating',price:22900,mrp:26500,stock:3,file:'ChairDamaskPurplegold',orbit:'25deg 78deg auto',dims:'70 W × 76 D × 98 H cm',seat:'Seat height 46 cm',desc:'A high-back armchair with carved legs and a woven purple and gold damask seat.',mat:['Jacquard damask weave','Carved sheesham wood','Hand-finished gold accents']},
+ {id:'damask',name:'Rani damask lounge chair',cat:'Seating',price:22900,mrp:26500,stock:3,file:'ChairDamaskPurplegold',orbit:'25deg 78deg auto',dims:'78 W × 80 D × 76 H cm',seat:'Seat height 42 cm',desc:'Our Mira frame dressed in a woven purple and gold damask, with button-tufted cushions and solid wood legs.',mat:['Jacquard damask weave','Solid oak frame','Pocket springs and foam']},
  {id:'pouf',name:'Silk pleated pouf',cat:'Seating',price:6490,mrp:6490,stock:12,file:'SpecularSilkPouf',orbit:'20deg 65deg auto',dims:'50 Ø × 40 H cm',seat:'Holds up to 120 kg',desc:'A plump pouf in sheen silk. Works as a footrest, side table or extra seat.',mat:['Silk-blend cover','Bean and foam fill','Removable cover with zip']},
- {id:'lamp',name:'Prism glass table lamp',cat:'Lighting',price:7990,mrp:9490,stock:9,tag:'Sale',file:'IridescenceLamp',orbit:'20deg 76deg auto',dims:'28 Ø × 48 H cm',seat:'E27 warm LED bulb included',desc:'Iridescent glass that shifts colour as you walk past it, on a weighted metal base.',mat:['Mouth-blown iridescent glass','Powder-coated metal base','1.8 m braided cord with switch']},
- {id:'vase',name:'Clear glass vase',cat:'Decor',price:2890,mrp:2890,stock:0,file:'GlassVaseFlowers',orbit:'20deg 72deg auto',dims:'16 Ø × 24 H cm',seat:'Styling flowers not included',desc:'Thick, clear glass with a weighted base for long stems and branches.',mat:['Soda-lime glass, 5 mm walls','Hand wash only']}
+ {id:'lamp',name:'Orbit glass table lamp',cat:'Lighting',price:7990,mrp:9490,stock:9,tag:'Sale',file:'IridescenceLamp',orbit:'20deg 76deg auto',dims:'28 Ø × 48 H cm',seat:'E27 warm LED bulb included',desc:'A clear glass globe base with a soft iridescent sheen, chrome details and a taupe linen drum shade.',mat:['Mouth-blown glass globe','Linen drum shade','Chrome-finish base','1.8 m cord with switch']},
+ {id:'vase',name:'Bloom glass vase, set of 2',cat:'Decor',price:2890,mrp:2890,stock:0,file:'GlassVaseFlowers',orbit:'20deg 72deg auto',dims:'Each 12 Ø × 22 H cm',seat:'One clear, one frosted. Flowers not included',desc:'A pair of footed glass vases, one clear and one frosted, sized for small bunches and single stems.',mat:['Soda-lime glass','Hand wash only']}
 ];
 const ANG=[['Front','0deg 80deg auto'],['Side','90deg 80deg auto'],['Three-quarter','35deg 72deg auto'],['Top','20deg 20deg auto']];
 const $=i=>document.getElementById(i);
@@ -377,7 +384,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 const off=p=>p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0;
 const price=p=>`<div class="pr"><b>${inr(p.price)}</b>${off(p)?`<s>${inr(p.mrp)}</s><em>${off(p)}% off</em>`:''}</div>`;
 const heart='<svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-function card(p){return `<div class="card" data-open="${p.id}" role="link" tabindex="0" aria-label="${p.name}"><div class="ph">${p.tag?`<span class="tg ${p.tag==='Sale'?'sale':''}">${p.tag}</span>`:''}<button class="heart ${S.wish.includes(p.id)?'on':''}" data-wish="${p.id}" aria-label="Save ${p.name}">${heart}</button><span class="ld">Loading 3D…</span><model-viewer src="${MV(p.file)}" alt="${p.name}" loading="lazy" camera-orbit="${p.orbit}" field-of-view="30deg" environment-image="neutral" shadow-intensity="1" exposure="1.1" interaction-prompt="none" ${p.v?`variant-name="${p.v[0][0]}"`:''}></model-viewer></div><div class="bd"><h3>${p.name}</h3>${price(p)}<span class="mute">${p.stock?(p.v?p.v.length+' fabrics · ':'')+'3D and AR view':'Out of stock'}</span>${p.v?`<span class="dots">${p.v.map(x=>`<i style="background:${x[1]}"></i>`).join('')}</span>`:''}</div></div>`}
+function card(p){return `<div class="card" data-open="${p.id}" role="link" tabindex="0" aria-label="${p.name}"><div class="ph">${p.tag?`<span class="tg ${p.tag==='Sale'?'sale':''}">${p.tag}</span>`:''}<button class="heart ${S.wish.includes(p.id)?'on':''}" data-wish="${p.id}" aria-label="Save ${p.name}">${heart}</button><img class="pimg" src="posters/${p.id}.webp" alt="" loading="lazy"><span class="ld">Loading 3D…</span><model-viewer src="${MV(p.file)}" alt="${p.name}" loading="lazy" poster="posters/${p.id}.webp" camera-orbit="${p.orbit}" field-of-view="30deg" environment-image="neutral" shadow-intensity="1" exposure="1.1" interaction-prompt="none" ${p.v?`variant-name="${p.v[0][0]}"`:''}></model-viewer></div><div class="bd"><h3>${p.name}</h3>${price(p)}<span class="mute">${p.stock?(p.v?p.v.length+' fabrics · ':'')+'3D and AR view':'Out of stock'}</span>${p.v?`<span class="dots">${p.v.map(x=>`<i style="background:${x[1]}"></i>`).join('')}</span>`:''}</div></div>`}
 
 /* views */
 function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$('sticky').classList.toggle('on',v==='product');scrollTo({top:0})}
@@ -401,7 +408,7 @@ $('sIn').oninput=()=>{const q=$('sIn').value.trim().toLowerCase();$('sRes').inne
 
 /* home */
 const CAT=[['Seating','lounge','Sofas, chairs and poufs'],['Lighting','lamp','Table lamps'],['Decor','vase','Vases and accents']];
-$('cats').innerHTML=CAT.map(([c,id,s])=>{const p=P.find(x=>x.id===id);return `<div class="cat" data-go="shop" data-cat="${c}" role="link" tabindex="0"><div class="mv"><span class="ld">Loading 3D…</span><model-viewer src="${MV(p.file)}" alt="${c}" loading="lazy" camera-orbit="${p.orbit}" field-of-view="32deg" environment-image="neutral" shadow-intensity="1" exposure="1.1" interaction-prompt="none" ${p.v?`variant-name="${p.v[1][0]}"`:''}></model-viewer></div><div class="lb"><div><h3>${c}</h3><span class="mute">${s}</span></div><svg class="i arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>`}).join('');
+$('cats').innerHTML=CAT.map(([c,id,s])=>{const p=P.find(x=>x.id===id);return `<div class="cat" data-go="shop" data-cat="${c}" role="link" tabindex="0"><div class="mv"><img class="pimg" src="posters/${p.id}.webp" alt="" loading="lazy"><span class="ld">Loading 3D…</span><model-viewer src="${MV(p.file)}" alt="${c}" loading="lazy" poster="posters/${p.id}.webp" camera-orbit="${p.orbit}" field-of-view="32deg" environment-image="neutral" shadow-intensity="1" exposure="1.1" interaction-prompt="none" ${p.v?`variant-name="${p.v[0][0]}"`:''}></model-viewer></div><div class="lb"><div><h3>${c}</h3><span class="mute">${s}</span></div><svg class="i arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>`}).join('');
 $('best').innerHTML=['sofa','lounge','lamp','damask'].map(id=>card(P.find(p=>p.id===id))).join('');
 
 /* shop */
@@ -424,7 +431,7 @@ function openP(id){
   const p=P.find(x=>x.id===id);if(!p)return;S.cur=p;S.vi=0;S.q=1;S.ang=2;S.pinMsg='';
   mv.cameraOrbit=p.orbit;mv.fieldOfView='28deg';mv.alt='3D view of '+p.name;
   if(p.v)mv.setAttribute('variant-name',p.v[0][0]);else mv.removeAttribute('variant-name');
-  const pl=$('pLd');pl.className='ld';pl.textContent='Loading 3D view…';mv.src=MV(p.file);$('dim').classList.remove('on');$('dimBtn').setAttribute('aria-pressed','false');
+  const pl=$('pLd');pl.className='ld';pl.textContent='Loading 3D view…';const pi=$('pImg');pi.src='posters/'+p.id+'.webp';pi.className='pimg';mv.src=MV(p.file);$('dim').classList.remove('on');$('dimBtn').setAttribute('aria-pressed','false');
   $('pCrumb').innerHTML=`<button data-go="home">Home</button> / <button data-go="shop" data-cat="${p.cat}">${p.cat}</button> / ${p.name}`;
   $('angles').innerHTML=ANG.map((a,i)=>`<button data-a="${i}" aria-pressed="${i===2}">${a[0]}</button>`).join('');
   $('related').innerHTML=P.filter(x=>x.id!==p.id).slice(0,4).map(card).join('');
@@ -474,7 +481,7 @@ function tot(){
   const ship=sub===0?0:(S.ship==='exp'?499:(sub>=FREE?0:299));
   return{sub,dis,ship,all:sub-dis+ship,n:S.cart.reduce((a,i)=>a+i.q,0)};
 }
-const th=(i,s)=>i.thumb?`<img class="thumb" src="${i.thumb}" alt="" ${s||''}>`:`<div class="thumb" ${s||''}></div>`;
+const th=(i,s)=>`<img class="thumb" src="${i.thumb||'posters/'+i.id+'.webp'}" alt="" ${s||''}>`;
 function renderCart(){
   const t=tot();counts();
   const left=FREE-t.sub;$('prog').innerHTML=t.sub?(left>0?`You're ${inr(left)} away from free delivery`:'You have free delivery')+`<div class="bar"><i style="width:${Math.min(100,t.sub/FREE*100)}%"></i></div>`:'Free delivery on orders above ₹5,000';
@@ -562,10 +569,12 @@ $('news').onsubmit=e=>{e.preventDefault();$('newsMsg').textContent='Thanks. In t
 /* 3D loading state */
 const ldOf=m=>{const c=m.closest('.ph,.mv,.hstage,.viewer');return c&&c.querySelector('.ld')};
 document.addEventListener('progress',e=>{const m=e.target;if(!m||m.tagName!=='MODEL-VIEWER')return;const l=ldOf(m);if(!l||l.classList.contains('bad'))return;const t=e.detail&&e.detail.totalProgress||0;if(t>=1)l.classList.add('off');else{l.classList.remove('off');l.textContent='Loading 3D '+Math.round(t*100)+'%'}},true);
-document.addEventListener('load',e=>{const m=e.target;if(m&&m.tagName==='MODEL-VIEWER'){const l=ldOf(m);if(l)l.classList.add('off')}},true);
-document.addEventListener('error',e=>{const m=e.target;if(m&&m.tagName==='MODEL-VIEWER'){const l=ldOf(m);if(l){l.className='ld bad';l.textContent='The 3D view could not load. Please refresh the page.'}}},true);
+document.addEventListener('load',e=>{const m=e.target;if(m&&m.tagName==='MODEL-VIEWER'){const c=m.closest('.ph,.mv,.hstage,.viewer');if(!c)return;const l=c.querySelector('.ld');if(l)l.classList.add('off');const i=c.querySelector('.pimg');if(i&&!noGL())i.classList.add('off')}},true);
+document.addEventListener('error',e=>{const m=e.target;if(m&&m.tagName==='MODEL-VIEWER'){const l=ldOf(m);if(l)l.classList.add('off')}},true);
 function noGL(){try{const c=document.createElement('canvas');return !(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return true}}
-setTimeout(()=>{if(!customElements.get('model-viewer')||noGL())document.querySelectorAll('.ld').forEach(l=>{l.className='ld bad';l.textContent=noGL()?'This browser has 3D graphics turned off, so the 3D view cannot show.':'The 3D viewer did not start. Please refresh the page.'})},10000);
+const NOGL=noGL();
+if(NOGL)document.documentElement.classList.add('no3d');
+setTimeout(()=>{if(!customElements.get('model-viewer')||NOGL)document.documentElement.classList.add('no3d')},8000);
 
 /* boot */
 renderShop();renderCart();
