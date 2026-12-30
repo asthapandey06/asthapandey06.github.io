@@ -101,9 +101,21 @@ section.card h2{font-size:23px;margin-bottom:12px;display:flex;align-items:cente
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px}
 .sum span{padding:3px 10px;border-radius:999px}
 .list{display:grid;gap:8px}
-.med{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.med b{font-weight:600}
-.med small{display:block;color:var(--soft);font-size:13.5px}
+.med{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:2px 8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 10px 0 12px;height:64px;flex:none;overflow:hidden}
+.med .mt{min-width:0}
+.med .nm{display:flex;align-items:center;gap:4px;min-width:0}
+.med b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.med .rx{flex:none}
+.med small{display:block;color:var(--soft);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.med .sub{display:flex;align-items:baseline;gap:6px;min-width:0}
+.med.open .sub{flex-wrap:wrap}
+.med .more{display:none;flex:none;border:0;background:none;padding:0;color:var(--g);font-size:12.5px;font-weight:600;line-height:1.2;text-align:left}
+.med.long .more{display:inline}
+.med.open{height:auto;padding:10px 10px 10px 12px;align-items:start}
+.med.open b,.med.open small{white-space:normal}
+.waI{width:32px;height:32px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;text-decoration:none;justify-self:end}
+.waI svg{width:18px;height:18px}
+.waI:active{transform:scale(.92)}
 .st{font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .st.in{background:var(--gbg);color:var(--g)}
 .st.low{background:var(--ambbg);color:var(--amb)}
@@ -390,7 +402,7 @@ hrsH:"खुलने का समय और पता",days:["रविवा�
 stockH:"इस हफ़्ते का stock",updLbl:"पिछला update:",updNext:"हर सोमवार नया update",search:"दवा का नाम लिखें, जैसे Paracetamol",
 cats:{all:"सब",fever:"बुखार / दर्द",anti:"Antibiotic",sugar:"Sugar",bp:"BP / दिल",stomach:"पेट",allergy:"Allergy / सर्दी",vit:"Vitamin",kids:"बच्चों की"},
 forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / Gel",drop:"Drops",sach:"Sachet"},
-st:{in:"उपलब्ध",low:"कम बचा",out:"अभी नहीं"},count:"दवाएँ",none:"इस नाम की दवा list में नहीं है। WhatsApp पर पूछ लें।",askOne:"WhatsApp पर पूछें",
+st:{in:"उपलब्ध",low:"कम बचा",out:"अभी नहीं"},count:"दवाएँ",none:"इस नाम की दवा list में नहीं है। WhatsApp पर पूछ लें।",askOne:"WhatsApp पर पूछें",more:"और देखें",less:"कम देखें",
 rxNote:"Rx वाली दवाएँ सिर्फ़ डॉक्टर की पर्ची पर मिलेंगी। Stock रोज़ बदलता है, इसलिए आने से पहले WhatsApp पर पूछ लें।",
 waMsg:"नमस्ते, क्या आपके यहाँ यह दवा मिलेगी: ",waGeneral:"नमस्ते, मुझे एक दवा के बारे में पूछना है।",
 qrH:"Counter के लिए QR card",qrScan:"Scan करें: licence, pharmacist और इस हफ़्ते का stock",qrP:"यह card सिर्फ़ मालिक के screen पर है। इसे print करके counter पर लगाएँ; customer phone से scan करेगा तो दुकान का page खुलेगा।",printBtn:"Card print करें",copyBtn:"Page link copy करें",copied:"Link copy हो गया",
@@ -406,7 +418,7 @@ hrsH:"Khulne ka samay aur pata",days:["Ravivar","Somvar","Mangalvar","Budhvar","
 stockH:"Is hafte ka stock",updLbl:"Pichhla update:",updNext:"Har Somvar naya update",search:"Dawa ka naam likhein, jaise Paracetamol",
 cats:{all:"Sab",fever:"Bukhar / dard",anti:"Antibiotic",sugar:"Sugar",bp:"BP / dil",stomach:"Pet",allergy:"Allergy / sardi",vit:"Vitamin",kids:"Bachchon ki"},
 forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / Gel",drop:"Drops",sach:"Sachet"},
-st:{in:"Available",low:"Kam bacha",out:"Abhi nahi"},count:"dawaiyan",none:"Is naam ki dawa list mein nahi hai. WhatsApp par poochh lein.",askOne:"WhatsApp par poochhein",
+st:{in:"Available",low:"Kam bacha",out:"Abhi nahi"},count:"dawaiyan",none:"Is naam ki dawa list mein nahi hai. WhatsApp par poochh lein.",askOne:"WhatsApp par poochhein",more:"Aur dekhein",less:"Kam dekhein",
 rxNote:"Rx wali dawaiyan sirf doctor ki parchi par milengi. Stock roz badalta hai, isliye aane se pehle WhatsApp par poochh lein.",
 waMsg:"Namaste, kya aapke yahan ye dawa milegi: ",waGeneral:"Namaste, mujhe ek dawa ke baare mein poochhna hai.",
 qrH:"Counter ke liye QR card",qrScan:"Scan karein: licence, pharmacist aur is hafte ka stock",qrP:"Ye card sirf owner ke screen par hai. Ise print karke counter par lagayein; customer phone se scan karega to dukaan ka page khulega.",printBtn:"Card print karein",copyBtn:"Page link copy karein",copied:"Link copy ho gaya",
@@ -422,7 +434,7 @@ hrsH:"Opening hours and address",days:["Sunday","Monday","Tuesday","Wednesday","
 stockH:"This week's stock",updLbl:"Last updated:",updNext:"New update every Monday",search:"Type a medicine name, like Paracetamol",
 cats:{all:"All",fever:"Fever / pain",anti:"Antibiotic",sugar:"Diabetes",bp:"BP / heart",stomach:"Stomach",allergy:"Allergy / cold",vit:"Vitamins",kids:"Children"},
 forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / gel",drop:"Drops",sach:"Sachet"},
-st:{in:"In stock",low:"Low stock",out:"Out of stock"},count:"medicines",none:"This medicine isn't on the list. Ask on WhatsApp.",askOne:"Ask on WhatsApp",
+st:{in:"In stock",low:"Low stock",out:"Out of stock"},count:"medicines",none:"This medicine isn't on the list. Ask on WhatsApp.",askOne:"Ask on WhatsApp",more:"See more",less:"See less",
 rxNote:"Rx medicines are sold only on a doctor's prescription. Stock changes daily, so ask on WhatsApp before you come.",
 waMsg:"Hello, do you have this medicine: ",waGeneral:"Hello, I have a question about a medicine.",
 qrH:"QR card for the counter",qrScan:"Scan for licence, pharmacist and this week's stock",qrP:"This card is only on the owner screen. Print it and put it on the counter; when a customer scans it, the store page opens.",printBtn:"Print the card",copyBtn:"Copy page link",copied:"Link copied",
@@ -471,6 +483,7 @@ function renderCatList(){const dot=c=>`<i class="cdot" style="background:${CCOL[
  const ks=Object.keys(T.hi.cats).filter(c=>!cq||["hi","hl","en"].some(l=>T[l].cats[c].toLowerCase().includes(cq)));
  $("catList").innerHTML=ks.length?ks.map(c=>`<button type="button" role="option" data-c="${c}" aria-selected="${c===cat}">${dot(c)}<span class="t">${esc(t("cats")[c])}</span><span class="cn">${catCount(c)}</span></button>`).join(""):`<div class="catnone">${esc(t("catNone"))}</div>`;}
 function catOpen(o){$("catdd").classList.toggle("open",o);$("catMenu").hidden=!o;$("catBtn").setAttribute("aria-expanded",o);if(!o&&$("catQ").value){$("catQ").value="";renderCatList();}if(o&&matchMedia("(min-width:861px)").matches)setTimeout(()=>$("catQ").focus(),50);}
+const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.2z"/></svg>';
 function renderList(){renderChips();const q=$("q").value.trim().toLowerCase();
  const items=data.items.filter(x=>(cat==="all"||x.c===cat)&&(!q||x.n.toLowerCase().includes(q)));
  const cnt={in:0,low:0,out:0};items.forEach(x=>cnt[x.s]++);
@@ -478,9 +491,11 @@ function renderList(){renderChips();const q=$("q").value.trim().toLowerCase();
  const PER=8,pages=Math.max(1,Math.ceil(items.length/PER));pg=Math.min(Math.max(1,pg),pages);const shown=items.slice((pg-1)*PER,pg*PER);
  const pr=$("pager");pr.hidden=pages<2;if(pages>1){let nums="";for(let i=1;i<=pages;i++)nums+=`<button type="button" data-p="${i}"${i===pg?' aria-current="page"':""}>${i}</button>`;
   pr.innerHTML=`<button type="button" class="pa" data-p="${pg-1}" aria-label="${esc(t("pPrev"))}" title="${esc(t("pPrev"))}"${pg===1?" disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="pn">${nums}</div><button type="button" class="pa" data-p="${pg+1}" aria-label="${esc(t("pNext"))}" title="${esc(t("pNext"))}"${pg===pages?" disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><span class="pi">${(pg-1)*PER+1}–${Math.min(pg*PER,items.length)} ${esc(t("pOf"))} ${items.length}</span>`;}
- $("list").innerHTML=items.length?shown.map(x=>`<div class="med"><div><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}<small>${esc(t("forms")[x.f]||x.f)} · ${esc(t("cats")[x.c]||"")}</small></div><span class="st ${x.s}">${esc(t("st")[x.s])}</span>${x.s!=="in"?`<a class="ask" href="${waLink(t("waMsg")+x.n)}" target="_blank" rel="noopener">${esc(t("askOne"))}</a>`:""}</div>`).join("")
+ $("list").innerHTML=items.length?shown.map(x=>`<div class="med"><div class="mt"><div class="nm"><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}</div><div class="sub"><small>${esc(t("forms")[x.f]||x.f)} · ${esc(t("cats")[x.c]||"")}</small><button type="button" class="more" aria-expanded="false">⋯ ${esc(t("more"))}</button></div></div><span class="st ${x.s}">${esc(t("st")[x.s])}</span>${x.s!=="in"?`<a class="waI" href="${waLink(t("waMsg")+x.n)}" target="_blank" rel="noopener" aria-label="${esc(t("askOne"))}: ${esc(x.n)}" title="${esc(t("askOne"))}">${WAI}</a>`:"<span></span>"}</div>`).join("")
  :`<div class="empty">${esc(t("none"))}${q?`<br><a class="ask" style="text-decoration:underline" href="${waLink(t("waMsg")+$("q").value.trim())}" target="_blank" rel="noopener">${esc(t("askOne"))}</a>`:""}</div>`;
+ markLong();
  $("updDate").textContent=fmtDate(data.upd||lastMonday());}
+function markLong(){document.querySelectorAll("#list .med:not(.open)").forEach(m=>{const o=[...m.querySelectorAll("b,small")].some(e=>e.scrollWidth>e.clientWidth+1);m.classList.toggle("long",o);});}
 const opt=(obj,sel)=>Object.keys(obj).filter(k=>k!=="all").map(k=>`<option value="${k}"${k===sel?" selected":""}>${esc(obj[k])}</option>`).join("");
 function renderOwner(){const oq=$("oq").value.trim().toLowerCase(),oi=data.items.filter(x=>!oq||x.n.toLowerCase().includes(oq));$("olist").innerHTML=oi.length?oi.map(x=>`<div class="orow"><div><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}<small style="display:block;color:var(--soft);font-size:13.5px">${esc(t("forms")[x.f]||x.f)}</small></div><select data-id="${x.id}" aria-label="${esc(x.n)}">${opt(t("st"),x.s)}</select><button class="del" type="button" data-del="${x.id}" aria-label="${esc(t("delAsk"))} ${esc(x.n)}" title="${esc(t("delAsk"))}">×</button></div>`).join(""):`<div class="oempty">${esc(t("oNone"))}</div>`;
  const keep=id=>$(id).value;const f=keep("fForm"),c=keep("fCat"),s=keep("fSt");
@@ -499,6 +514,8 @@ $("langMenu").addEventListener("click",e=>{const b=e.target.closest("button[data
 document.addEventListener("click",e=>{if(!e.target.closest("#langs"))langOpen(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")langOpen(false);});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;pg=1;renderChips();renderList();});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const m=b.closest(".med"),o=!m.classList.contains("open");m.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.textContent=(o?"":"⋯ ")+t(o?"less":"more");});
+addEventListener("resize",()=>markLong());
 $("pager").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;pg=+b.dataset.p;renderList();$("list").scrollTop=0;$("stock").scrollIntoView({block:"start"});});
 $("catBtn").addEventListener("click",()=>catOpen($("catMenu").hidden));
 $("catQ").addEventListener("input",renderCatList);
