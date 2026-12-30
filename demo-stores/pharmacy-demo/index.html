@@ -196,7 +196,7 @@ body.own #owner{display:block}
    <p data-t="heroP"></p>
    <div class="acts">
     <a class="btn wa" id="waMain" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.2z"/></svg><span data-t="waBtn"></span></a>
-    <a class="btn lt" href="#stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-t="stockBtn"></span></a>
+    <a class="btn lt" href="#stock" id="findBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-t="stockBtn"></span></a>
     <a class="btn gh" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Hazratganj+Lucknow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="mapBtn"></span></a>
    </div>
   </div>
@@ -474,11 +474,12 @@ function setOq(){SRCH.forEach(o=>{const open=wide.matches||$(o.w).classList.cont
 function sToggle(o,open){$(o.w).classList.toggle("open",open);$(o.h).classList.toggle("open",open);setOq();if(open)setTimeout(()=>$(o.i).focus(),60);else{$(o.i).value="";o.r();}}
 SRCH.forEach(o=>{
  $(o.b).addEventListener("click",()=>{if(wide.matches){$(o.i).focus();return;}sToggle(o,!$(o.w).classList.contains("open"));});
- if(o.i==="oq")$(o.i).addEventListener("input",o.r);
+ $(o.i).addEventListener("input",o.r);
  $(o.i).addEventListener("keydown",e=>{if(e.key==="Escape"&&!wide.matches)sToggle(o,false);});
  $(o.i).addEventListener("blur",()=>{if(!wide.matches&&!$(o.i).value.trim())setTimeout(()=>{if(document.activeElement!==$(o.b)&&document.activeElement!==$(o.i))sToggle(o,false);},150);});
 });
 wide.addEventListener("change",setOq);
+$("findBtn").addEventListener("click",()=>{setTimeout(()=>{if(wide.matches)$("q").focus({preventScroll:true});else sToggle(SRCH[1],true);},450);});
 addEventListener("hashchange",route);
 applyLang();drawQR();route();setInterval(renderStatus,60000);
 }
