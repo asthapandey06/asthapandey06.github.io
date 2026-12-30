@@ -133,10 +133,12 @@ body.own #owner{display:block}
 .osearch button svg{width:19px;height:19px}
 .osearch.open{width:100%;background:var(--bg);border-color:var(--g)}
 .osearch.open input{opacity:1}
-.osearch.open button{transform:rotate(90deg)}
+.osearch.open button{transform:rotate(180deg)}
+.osearch .i-x{display:none}.osearch.open .i-x{display:block}.osearch.open .i-s{display:none}
+.osearch input::-webkit-search-cancel-button{display:none}
 .ohead.open h2{max-width:0;opacity:0}
 @media(max-width:860px){.osearch:not(.open) input{pointer-events:none}}
-@media(min-width:861px){.osearch,.osearch.open{width:300px;background:var(--bg);border-color:var(--line)}.osearch input{opacity:1}.osearch button,.osearch.open button{transform:none}.ohead.open h2{max-width:70%;opacity:1}.osearch:focus-within{border-color:var(--g)}}
+@media(min-width:861px){.osearch .i-x,.osearch.open .i-x{display:none}.osearch.open .i-s{display:block}.osearch,.osearch.open{width:300px;background:var(--bg);border-color:var(--line)}.osearch input{opacity:1}.osearch button,.osearch.open button{transform:none}.ohead.open h2{max-width:70%;opacity:1}.osearch:focus-within{border-color:var(--g)}}
 @media(prefers-reduced-motion:reduce){.osearch,.osearch *,.ohead h2{transition:none!important}}
 .oempty{color:var(--soft);text-align:center;padding:16px}
 .savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 16px;margin-bottom:10px;border-top:1px solid var(--line)}
@@ -295,7 +297,7 @@ body.own #owner{display:block}
     <h2 data-t="ownListH"></h2>
     <div class="osearch" id="osearch">
      <input id="oq" type="search" autocomplete="off" tabindex="-1">
-     <button type="button" id="oqBtn" aria-expanded="false" aria-controls="oq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+     <button type="button" id="oqBtn" aria-expanded="false" aria-controls="oq"><svg class="i-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
    </div>
    <div id="olist"></div>
