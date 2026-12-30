@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="hi" data-pal="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shugam Medical Store (demo)</title>
+<meta name="description" content="Demo website for a retail medical store in Uttar Pradesh: drug licence details, pharmacist details, weekly stock list with search, timings, WhatsApp enquiry and a printable counter QR card. All details are samples.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e8a8f'/%3E%3Cpath d='M26 12h12v14h14v12H38v14H26V38H12V26h14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7f4,#0b1510);--card:light-dark(#ffffff,#13221a);--ink:light-dark(#12261b,#e9f3ec);--soft:light-dark(#566b5e,#a8bcae);
+--line:light-dark(#dfe9e2,#24372b);--g:#0b7a4b;--gd:#075236;--g2:#2fb37a;--gl:#d8efe2;--gbg:light-dark(#e3f3ea,#10301f);
+--red:light-dark(#c8341f,#ff8a73);--redbg:light-dark(#fdeae6,#3a1810);--amb:light-dark(#9a6200,#ffc561);--ambbg:light-dark(#fff3d9,#33250a);--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Hind,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #f2a516;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.ribbon{background:#f2a516;color:#2b1a00;font-size:14px;padding:7px 0;text-align:center}
+.ribbon b{font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:58px;flex-wrap:wrap;padding-block:6px}
+.cross{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none}
+.cross svg{width:24px;height:24px}
+header strong{font:800 19px "Baloo 2",sans-serif;line-height:1.1}
+header small{display:block;font-size:12.5px;color:#cfe8d9}
+.langs{margin-left:auto;position:relative}
+#langBtn{display:inline-flex;align-items:center;gap:5px;border:0;background:rgba(255,255,255,.16);color:#fff;height:36px;padding:0 11px 0 9px;border-radius:999px;font-size:13px;font-weight:600}
+#langBtn svg{width:18px;height:18px}
+#langBtn[aria-expanded=true]{background:#fff;color:var(--gd)}
+.langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:9;min-width:160px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(7,40,60,.25);padding:6px;display:grid;gap:4px;animation:pop .2s cubic-bezier(.34,1.4,.55,1);transform-origin:top right}
+.langmenu[hidden]{display:none}
+.langmenu button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-size:15px;min-height:42px;display:flex;justify-content:space-between;align-items:center}
+.langmenu button:hover{background:var(--bg)}
+.langmenu button[aria-checked=true]{background:var(--gbg);color:var(--g);font-weight:600}
+.langmenu button[aria-checked=true]::after{content:"✓"}
+html[data-pal="1"]{--g:#0e8a8f;--gd:#0b2f4e;--g2:#2cc5b4;--gl:#d6f0f0;--gbg:light-dark(#e2f4f4,#0f2a30);--line:light-dark(#dbe8ec,#22363d);--bg:light-dark(#f2f7f9,#0a141a)}
+html[data-pal="2"]{--g:#1769c9;--gd:#0b2547;--g2:#22c39b;--gl:#dceafa;--gbg:light-dark(#e6f0fb,#0f2237);--line:light-dark(#dde6f1,#23324a);--bg:light-dark(#f3f6fb,#0a1220)}
+html[data-pal="3"]{--g:#0b7a4b;--gd:#13305c;--g2:#2fb37a;--gl:#d8efe2;--gbg:light-dark(#e3f3ea,#10301f)}
+html[data-pal="4"]{--g:#4a52d4;--gd:#1f1c5e;--g2:#22c1c3;--gl:#e3e4fb;--gbg:light-dark(#ebebfc,#1b1a3a);--line:light-dark(#e2e2f0,#2c2b4a);--bg:light-dark(#f5f5fb,#0e0d1c)}
+.hero{background:var(--g);background:linear-gradient(135deg,var(--gd) 0%,var(--g) 55%,var(--g2) 130%);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.shop{order:-1}}
+.hero h1{font-size:clamp(32px,7vw,50px);line-height:1.05;margin-bottom:8px}
+.hero p{margin:0 0 14px;color:#dff2e7;max-width:52ch}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border-radius:999px;padding:6px 14px;font-weight:600;margin-bottom:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#7dffb2}
+.dot.off{background:#ff9b8a}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;font-weight:600;text-decoration:none;font-size:16px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.lt{background:#fff;color:var(--gd)}
+.btn.gh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn.pr{background:var(--g);color:#fff}
+.btn.ol{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.hero .acts{gap:8px}
+.hero .btn{min-height:38px;padding:0 13px;border-radius:999px;font-size:14.5px;gap:6px}
+.hero .btn svg{width:16px;height:16px}
+.hero .btn.gh{border-width:1.5px}
+.shop svg{width:100%;height:auto;display:block;max-height:300px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.quick a{flex:none;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:500}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;padding-block:10px 30px;align-items:start}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}main .col{display:contents}main #stock{order:-1}}
+.col{display:grid;gap:18px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+section.card h2{font-size:23px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.kv{display:grid;gap:10px;margin:0}
+.kv div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;border-bottom:1px dashed var(--line);padding-bottom:9px}
+.kv div:last-child{border:0;padding:0}
+.kv dt{color:var(--soft);font-size:14.5px}
+.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--ambbg);color:var(--amb);vertical-align:2px;margin-left:4px}
+.ph{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}
+.ph svg{width:96px;height:110px;border-radius:14px;display:block}
+.ph h3{font-size:21px}
+.ph p{margin:2px 0;color:var(--soft);font-size:14.5px}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hrs td:last-child{text-align:right;font-weight:600}
+.hrs tr.today td{color:var(--g);font-weight:700}
+.hrs tr:last-child td{border:0}
+.updated{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--gbg);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.updated b{color:var(--g)}
+.search{position:relative;margin-bottom:10px}
+.search input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px 0 42px;font-size:16px}
+.search svg{position:absolute;left:13px;top:14px;width:20px;height:20px;color:var(--soft)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:thin}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;min-height:38px;font-size:14.5px}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px}
+.sum span{padding:3px 10px;border-radius:999px}
+.list{display:grid;gap:8px}
+.med{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:2px 8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 10px 0 12px;height:64px;flex:none;overflow:hidden}
+.med .mt{min-width:0}
+.med .nm{display:flex;align-items:center;gap:4px;min-width:0}
+.med b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.med .rx{flex:none}
+.med small{display:block;color:var(--soft);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.med .sub{display:flex;align-items:baseline;gap:6px;min-width:0}
+.med.open .sub{flex-wrap:wrap}
+.med .more{display:none;flex:none;border:0;background:none;padding:0;color:var(--g);font-size:12.5px;font-weight:600;line-height:1.2;text-align:left}
+.med.long .more{display:inline}
+.med.open{height:auto;padding:10px 10px 10px 12px;align-items:start}
+.med.open b,.med.open small{white-space:normal}
+.waI{width:32px;height:32px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;text-decoration:none;justify-self:end}
+.waI svg{width:18px;height:18px}
+.waI:active{transform:scale(.92)}
+.st{font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st.in{background:var(--gbg);color:var(--g)}
+.st.low{background:var(--ambbg);color:var(--amb)}
+.st.out{background:var(--redbg);color:var(--red)}
+.rx{font-size:11.5px;font-weight:700;border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.ask{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--wa);font-weight:600;font-size:14px;padding:4px 0;min-height:32px;text-decoration:underline}
+.empty{color:var(--soft);text-align:center;padding:18px}
+.fine{font-size:13.5px;color:var(--soft);margin:10px 0 0}
+.map{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.map svg{display:block;width:100%;height:auto}
+.qrbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:520px){.qrbox{grid-template-columns:minmax(0,1fr)}}
+.qcard{background:#fff;color:#0d2318;border:3px solid var(--g);border-radius:18px;padding:16px;text-align:center;max-width:330px;width:100%;margin:0 auto}
+.qcard .top{background:var(--g);color:#fff;border-radius:10px;padding:8px;font:800 19px "Baloo 2",sans-serif;line-height:1.15}
+.qcard .qr{margin:12px auto 8px;width:200px;height:200px}
+.qcard .qr svg,.qcard .qr img{width:100%;height:100%;display:block}
+.qcard p{margin:4px 0;font-size:14px}
+.qcard .big{font-weight:700;font-size:16px}
+.rule{background:var(--ambbg);border-color:transparent}
+.rule p{margin:0 0 8px}
+footer{background:var(--gd);color:#d6ece0;padding:22px 0 28px;font-size:14.5px}
+footer a{color:#fff}
+/* owner screen */
+#owner{display:none}
+body.own #public,body.own .hero,body.own .quick{display:none}
+body.own #owner{display:block}
+.own-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0}
+.own-top h1{font-size:28px}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) 150px 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}
+.orow select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.del{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--red);font-size:20px;line-height:1}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.add label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.add input,.add select{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink)}
+.add .ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}
+.add .ck input{min-height:0;width:22px;height:22px}
+.ohead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ohead h2{margin:0!important;flex:0 1 auto;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:max-width .4s cubic-bezier(.4,0,.2,1),opacity .25s}
+.osearch{position:relative;margin-left:auto;flex:0 0 auto;width:46px;height:46px;border-radius:999px;background:var(--gbg);border:1.5px solid transparent;overflow:hidden;transition:width .45s cubic-bezier(.34,1.45,.55,1),background .3s,border-color .3s}
+.osearch input{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0 50px 0 16px;font-size:16px;color:var(--ink);opacity:0;transition:opacity .2s .1s;outline:none}
+.osearch button{position:absolute;right:3px;top:3px;width:38px;height:38px;border:0;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;transition:transform .35s cubic-bezier(.34,1.6,.55,1)}
+.osearch button svg{width:19px;height:19px}
+.osearch.open{width:100%;background:var(--bg);border-color:var(--g)}
+.osearch.open input{opacity:1}
+.osearch.open button{transform:rotate(180deg)}
+.osearch .i-x{display:none}.osearch.open .i-x{display:block}.osearch.open .i-s{display:none}
+.osearch input::-webkit-search-cancel-button{display:none}
+.ohead.open h2{max-width:0;opacity:0}
+@media(max-width:860px){.osearch:not(.open) input{pointer-events:none}}
+@media(min-width:861px){.osearch .i-x,.osearch.open .i-x{display:none}.osearch.open .i-s{display:block}.osearch,.osearch.open{width:300px;background:var(--bg);border-color:var(--line)}.osearch input{opacity:1}.osearch button,.osearch.open button{transform:none}.ohead.open h2{max-width:70%;opacity:1}.osearch:focus-within{border-color:var(--g)}}
+@media(prefers-reduced-motion:reduce){.osearch,.osearch *,.ohead h2{transition:none!important}}
+.oempty{color:var(--soft);text-align:center;padding:16px}
+.catdd{position:relative;margin-bottom:10px;display:none}
+.catdd>button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(135deg,var(--gbg),var(--card));font-weight:600;text-align:left}
+.catdd>button .lbl{flex:1;min-width:0}
+.catdd>button small{display:block;font-weight:400;font-size:12.5px;color:var(--soft);line-height:1.1}
+.catdd>button svg{width:20px;height:20px;transition:transform .3s;flex:none}
+.catdd.open>button{border-color:var(--g)}
+.catdd.open>button svg{transform:rotate(180deg)}
+.catmenu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:4;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(7,40,60,.22);padding:8px;transform-origin:top;animation:pop .22s cubic-bezier(.34,1.4,.55,1)}
+.catlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:300px;overflow-y:auto}
+#catQ{width:100%;min-height:44px;margin-bottom:8px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+#catQ:focus{border-color:var(--g);outline:none}
+.catnone{grid-column:1/-1;color:var(--soft);text-align:center;padding:12px;font-size:14.5px}
+#chips{display:none!important}.catdd{display:block}
+@media(min-width:861px){.catdd{width:320px;margin-left:auto}.catmenu{left:auto;right:0;width:380px}}
+.catmenu[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scaleY(.85) translateY(-6px)}to{opacity:1;transform:none}}
+.catmenu button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:12px;border:0;background:var(--bg);text-align:left;font-size:14.5px}
+.catmenu button[aria-selected=true]{background:var(--g);color:#fff}
+.catmenu button[aria-selected=true] .cn{background:rgba(255,255,255,.25);color:#fff}
+.catmenu button span.t{flex:1;min-width:0}
+.cdot{width:12px;height:12px;border-radius:4px;flex:none;transform:rotate(45deg)}
+.cn{font-size:12px;font-weight:600;background:var(--line);color:var(--ink);border-radius:999px;padding:1px 8px}
+.chips button{display:inline-flex;align-items:center;gap:7px}
+.chips button[aria-pressed=true] .cn{background:rgba(255,255,255,.25);color:#fff}
+.chips button[aria-pressed=true] .cdot{background:#fff!important}
+
+@media(prefers-reduced-motion:reduce){.catmenu{animation:none}.catdd>button svg{transition:none}}
+#list{max-height:min(60vh,500px);overflow-y:auto;padding-right:6px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--g) var(--gbg);border-radius:12px}
+#list::-webkit-scrollbar{width:8px}#list::-webkit-scrollbar-track{background:var(--gbg);border-radius:8px}#list::-webkit-scrollbar-thumb{background:var(--g);border-radius:8px}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.pager[hidden]{display:none}
+.pager .pn{display:flex;gap:4px;flex-wrap:wrap}
+.pager button{min-width:34px;height:34px;padding:0 8px;border-radius:10px;display:inline-grid;place-items:center;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px}
+.pager button[aria-current=page]{background:var(--g);color:#fff;border-color:var(--g)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .pa{border-radius:50%;padding:0;width:34px;color:var(--g)}.pager .pa svg{width:16px;height:16px}.pager .pa:not(:disabled):hover{background:var(--gbg)}
+.pager .pi{font-size:13.5px;color:var(--soft);flex-basis:100%;text-align:center}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 16px;margin-bottom:10px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9;display:none;max-width:90vw;text-align:center}
+@media print{
+ body *{visibility:hidden}
+ #qrcard,#qrcard *{visibility:visible}
+ #qrcard{position:fixed;left:50%;top:30px;transform:translateX(-50%);max-width:360px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ribbon,header,.toast{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><span data-t="ribbon"></span></div>
+<header>
+ <div class="wrap">
+  <div class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" style="fill:var(--g)"/></svg></div>
+  <div><strong data-t="store"></strong><small data-t="kind"></small></div>
+  <div class="langs" id="langs">
+   <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / भाषा" title="Language / भाषा"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="langCur">हि</span></button>
+   <div class="langmenu" id="langMenu" hidden>
+    <button type="button" data-l="hi">हिंदी</button><button type="button" data-l="hl">Hinglish</button><button type="button" data-l="en">English</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <div class="status"><span class="dot" id="dot"></span><span id="openTxt"></span></div>
+   <h1 data-t="store"></h1>
+   <p data-t="heroP"></p>
+   <div class="acts">
+    <a class="btn wa" id="waMain" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.2z"/></svg><span data-t="waBtn"></span></a>
+    <a class="btn lt" href="#stock" id="findBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-t="stockBtn"></span></a>
+    <a class="btn gh" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Rafi+Nagar+Aspatal+Chauraha+Raebareli+229001" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="mapBtn"></span></a>
+   </div>
+  </div>
+  <div class="shop" aria-hidden="true">
+   <svg viewBox="0 0 420 300">
+    <rect x="0" y="262" width="420" height="38" style="fill:var(--gd)"/>
+    <rect x="40" y="70" width="340" height="192" rx="6" fill="#f7fbf8"/>
+    <rect x="28" y="48" width="364" height="46" rx="8" fill="#ffffff"/>
+    <text x="210" y="80" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="25" style="fill:var(--g)" id="signTxt">शुगम मेडिकल स्टोर</text>
+    <g transform="translate(330 6)"><rect width="52" height="52" rx="10" style="fill:var(--g)" stroke="#fff" stroke-width="4"/><path d="M20 9h12v11h11v12H32v11H20V32H9V20h11z" fill="#fff"/></g>
+    <path d="M40 94h340l-14 26H54z" style="fill:var(--g)"/>
+    <path d="M54 120h52l-6-26H40zM158 120h52l-2-26h-48zM262 120h52l2-26h-48zM366 120h-52l-4-26h70z" fill="#ffffff" opacity=".9"/>
+    <rect x="60" y="138" width="200" height="124" style="fill:var(--gl)"/>
+    <g style="fill:var(--g)"><rect x="72" y="150" width="176" height="6"/><rect x="72" y="190" width="176" height="6"/><rect x="72" y="230" width="176" height="6"/></g>
+    <g><rect x="78" y="160" width="16" height="30" rx="3" fill="#f2a516"/><rect x="98" y="166" width="22" height="24" rx="3" fill="#fff"/><rect x="124" y="158" width="14" height="32" rx="5" fill="#c8341f"/><rect x="142" y="168" width="26" height="22" rx="3" fill="#4c9be8"/><rect x="172" y="160" width="16" height="30" rx="3" fill="#fff"/><rect x="192" y="164" width="22" height="26" rx="3" fill="#f2a516"/><rect x="218" y="158" width="20" height="32" rx="6" fill="#7b5cd6"/>
+    <rect x="80" y="202" width="24" height="28" rx="3" fill="#fff"/><rect x="108" y="198" width="16" height="32" rx="6" fill="#4c9be8"/><rect x="128" y="206" width="30" height="24" rx="3" fill="#f2a516"/><rect x="162" y="200" width="18" height="30" rx="3" fill="#c8341f"/><rect x="184" y="204" width="24" height="26" rx="3" fill="#fff"/><rect x="212" y="200" width="24" height="30" rx="3" style="fill:var(--g)" opacity=".6"/></g>
+    <rect x="280" y="138" width="84" height="124" style="fill:var(--gd)"/>
+    <rect x="290" y="148" width="64" height="104" rx="4" style="fill:var(--gl)"/>
+    <g transform="translate(300 160)"><rect width="44" height="44" fill="#fff"/><g fill="#12261b"><rect x="3" y="3" width="12" height="12"/><rect x="29" y="3" width="12" height="12"/><rect x="3" y="29" width="12" height="12"/><rect x="19" y="19" width="6" height="6"/><rect x="29" y="29" width="5" height="5"/><rect x="36" y="36" width="5" height="5"/><rect x="19" y="5" width="5" height="8"/><rect x="5" y="19" width="8" height="5"/></g></g>
+    <text x="322" y="226" text-anchor="middle" font-family="Hind, sans-serif" font-size="11" font-weight="600" style="fill:var(--g)" id="qrSign">Scan करें</text>
+    <rect x="60" y="248" width="200" height="14" style="fill:var(--g2);opacity:.5"/>
+   </svg>
+  </div>
+ </div>
+</div>
+
+<div class="wrap"><nav class="quick" aria-label="Sections">
+ <a href="#stock" data-t="navStock"></a><a href="#licence" data-t="navLic"></a><a href="#pharmacist" data-t="navPh"></a><a href="#hours" data-t="navHrs"></a>
+</nav></div>
+
+<main id="public">
+ <div class="wrap">
+  <div class="col">
+   <section class="card" id="licence">
+    <h2 data-t="licH"></h2>
+    <dl class="kv">
+     <div><dt data-t="lName"></dt><dd data-t="store"></dd></div>
+     <div><dt data-t="lNo"></dt><dd>UP/RBL/20B-21B/0000 <span class="tag" data-t="sample"></span></dd></div>
+     <div><dt data-t="lValid"></dt><dd data-t="lValidV"></dd></div>
+     <div><dt data-t="lHolder"></dt><dd><span data-t="lHolderV"></span> <span class="tag" data-t="sample"></span></dd></div>
+     <div><dt data-t="lAddr"></dt><dd data-t="addr"></dd></div>
+    </dl>
+   </section>
+
+   <section class="card" id="pharmacist">
+    <h2 data-t="phH"></h2>
+    <div class="ph">
+     <svg viewBox="0 0 96 110" role="img" aria-label="Photo placeholder"><rect width="96" height="110" style="fill:var(--gl)"/><circle cx="48" cy="42" r="20" style="fill:var(--g2);opacity:.6"/><path d="M12 110c2-24 17-36 36-36s34 12 36 36z" style="fill:var(--g2);opacity:.6"/><text x="48" y="104" text-anchor="middle" font-size="10" font-family="Hind,sans-serif" style="fill:var(--gd)" id="photoTxt">फ़ोटो</text></svg>
+     <div><h3 data-t="phName"></h3><p data-t="phQual"></p><p><span data-t="phReg"></span> UPPC/00000 <span class="tag" data-t="sample"></span></p></div>
+    </div>
+    <dl class="kv">
+     <div><dt data-t="phDuty"></dt><dd data-t="phDutyV"></dd></div>
+     <div><dt data-t="phAsk"></dt><dd data-t="phAskV"></dd></div>
+    </dl>
+   </section>
+
+   <section class="card" id="hours">
+    <h2 data-t="hrsH"></h2>
+    <table class="hrs"><tbody id="hrsBody"></tbody></table>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Rafi+Nagar+Aspatal+Chauraha+Raebareli+229001" target="_blank" rel="noopener" aria-label="Map">
+     <svg viewBox="0 0 400 150"><rect width="400" height="150" fill="#e4efe7"/><path d="M0 98h400M0 40h400" stroke="#fff" stroke-width="14"/><path d="M120 0v150M285 0v150" stroke="#fff" stroke-width="10"/><path d="M0 98h400" stroke="#f6d98c" stroke-width="4"/><rect x="140" y="52" width="40" height="34" fill="#cfe2d5"/><rect x="200" y="54" width="70" height="30" fill="#cfe2d5"/><rect x="20" y="110" width="80" height="30" fill="#cfe2d5"/><rect x="300" y="110" width="80" height="30" fill="#cfe2d5"/><g transform="translate(200 18)"><path d="M18 52S0 34 0 18a18 18 0 0 1 36 0c0 16-18 34-18 34z" fill="#c8341f"/><circle cx="18" cy="18" r="7" fill="#fff"/></g></svg>
+    </a>
+    <p class="fine" data-t="addr"></p>
+   </section>
+  </div>
+
+  <div class="col">
+   <section class="card" id="stock">
+    <div class="ohead" id="shead">
+     <h2 data-t="stockH"></h2>
+     <div class="osearch" id="ssearch"><input id="q" type="search" autocomplete="off" tabindex="-1"><button type="button" id="qBtn" aria-expanded="false" aria-controls="q"><svg class="i-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    </div>
+    <div class="updated"><span><span data-t="updLbl"></span> <b id="updDate"></b></span><span data-t="updNext"></span></div>
+    <div class="catdd" id="catdd"><button type="button" id="catBtn" aria-haspopup="listbox" aria-expanded="false"></button><div class="catmenu" id="catMenu" hidden><input id="catQ" type="search" autocomplete="off"><div class="catlist" id="catList" role="listbox"></div></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="sum" id="sum"></div>
+    <div class="list" id="list" tabindex="0"></div>
+    <div class="pager" id="pager"></div>
+    <p class="fine" data-t="rxNote"></p>
+   </section>
+
+
+   <section class="card rule">
+    <h2 data-t="ruleH"></h2>
+    <p data-t="ruleP1"></p>
+    <p data-t="ruleP2"></p>
+   </section>
+  </div>
+ </div>
+</main>
+
+<div id="owner">
+ <div class="wrap">
+  <div class="own-top">
+   <div><h1 data-t="ownH"></h1><p style="margin:4px 0 0;color:var(--soft)" data-t="ownP"></p></div>
+   <a class="btn ol" href="#top" id="backPublic" data-t="ownBack"></a>
+  </div>
+   <section class="card" id="qr" style="margin-bottom:16px">
+    <h2 data-t="qrH"></h2>
+    <div class="qrbox">
+     <div class="qcard" id="qrcard">
+      <div class="top" data-t="store"></div>
+      <div class="qr" id="qrImg"></div>
+      <p class="big" data-t="qrScan"></p>
+      <p><span data-t="lNo"></span>: UP/RBL/20B-21B/0000</p>
+      <p><span data-t="phShort"></span>: <span data-t="phName"></span></p>
+     </div>
+     <div>
+      <p style="margin-top:0" data-t="qrP"></p>
+      <div class="acts"><button class="btn pr" id="printBtn" data-t="printBtn"></button><button class="btn ol" id="copyBtn" data-t="copyBtn"></button></div>
+     </div>
+    </div>
+   </section>
+  <section class="card" style="margin-bottom:16px">
+   <h2 data-t="ownAddH"></h2>
+   <form class="add" id="addForm">
+    <label><span data-t="fName"></span><input id="fName" required placeholder="Paracetamol 500 mg"></label>
+    <label><span data-t="fForm"></span><select id="fForm"></select></label>
+    <label><span data-t="fCat"></span><select id="fCat"></select></label>
+    <label><span data-t="fSt"></span><select id="fSt"></select></label>
+    <label class="ck"><input type="checkbox" id="fRx"><span data-t="fRx"></span></label>
+    <button class="btn ol" type="submit" data-t="fAdd"></button>
+   </form>
+  </section>
+  <section class="card">
+   <div class="ohead" id="ohead">
+    <h2 data-t="ownListH"></h2>
+    <div class="osearch" id="osearch">
+     <input id="oq" type="search" autocomplete="off" tabindex="-1">
+     <button type="button" id="oqBtn" aria-expanded="false" aria-controls="oq"><svg class="i-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+   </div>
+   <div id="olist"></div>
+  </section>
+  <div class="acts savebar">
+   <button class="btn pr" id="saveBtn" data-t="saveBtn"></button>
+   <button class="btn ol" id="resetBtn" data-t="resetBtn"></button>
+  </div>
+ </div>
+</div>
+
+<footer>
+ <div class="wrap">
+  <p style="margin:0 0 8px" data-t="footP"></p>
+  <p style="margin:0 0 8px"><a href="#owner-view" id="ownerLink" data-t="navOwner"></a></p>
+  <p style="margin:0"><span data-t="footBy"></span> <a href="https://asthapandey06.github.io/">Astha P. Shukla</a></p>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="qrcode.js"></script>
+<script>
+{
+const T={
+hi:{ribbon:"यह शुगम मेडिकल स्टोर के लिए बनाया गया एक नमूना (demo) है, दुकान की official website नहीं। Licence, pharmacist और stock की जानकारी sample है।",store:"शुगम मेडिकल स्टोर",kind:"Retail chemist · रफ़ी नगर, रायबरेली",heroP:"दवा है या नहीं, यहीं देख लें। हर हफ़्ते stock की list update होती है, और दुकान का licence व pharmacist की जानकारी भी यहीं है।",waBtn:"WhatsApp पर पूछें",stockBtn:"दवा खोजें",mapBtn:"रास्ता देखें",
+navStock:"हफ़्ते का stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"समय और पता",navQr:"Counter QR",navOwner:"मालिक login (demo)",
+open:"अभी खुला है",closed:"अभी बंद है",openTill:"बजे तक",opensAt:"खुलेगा",
+licH:"दुकान और licence",lName:"दुकान का नाम",lNo:"Drug licence नं.",lValid:"Licence वैध",lValidV:"31 मार्च 2029 तक (sample)",lHolder:"Licensee",lHolderV:"रमेश कुमार",lAddr:"पता",addr:"रफ़ी नगर, अस्पताल चौराहा, रायबरेली 229001",sample:"sample",
+phH:"Registered pharmacist",phName:"प्रिया वर्मा",phQual:"D.Pharm",phReg:"Registration नं.",phDuty:"Duty का समय",phDutyV:"सोम से शनि, सुबह 9 से रात 9",phAsk:"सलाह",phAskV:"दवा कैसे और कब लेनी है, counter पर पूछें",phShort:"Pharmacist",
+hrsH:"खुलने का समय और पता",days:["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"],closedDay:"बंद",
+stockH:"इस हफ़्ते का stock",updLbl:"पिछला update:",updNext:"हर सोमवार नया update",search:"दवा का नाम लिखें, जैसे Paracetamol",
+cats:{all:"सब",fever:"बुखार / दर्द",anti:"Antibiotic",sugar:"Sugar",bp:"BP / दिल",stomach:"पेट",allergy:"Allergy / सर्दी",vit:"Vitamin",kids:"बच्चों की"},
+forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / Gel",drop:"Drops",sach:"Sachet"},
+st:{in:"उपलब्ध",low:"कम बचा",out:"अभी नहीं"},count:"दवाएँ",none:"इस नाम की दवा list में नहीं है। WhatsApp पर पूछ लें।",askOne:"WhatsApp पर पूछें",more:"और देखें",less:"कम देखें",
+rxNote:"Rx वाली दवाएँ सिर्फ़ डॉक्टर की पर्ची पर मिलेंगी। Stock रोज़ बदलता है, इसलिए आने से पहले WhatsApp पर पूछ लें।",
+waMsg:"नमस्ते, क्या आपके यहाँ यह दवा मिलेगी: ",waGeneral:"नमस्ते, मुझे एक दवा के बारे में पूछना है।",
+qrH:"Counter के लिए QR card",qrScan:"Scan करें: licence, pharmacist और इस हफ़्ते का stock",qrP:"यह card सिर्फ़ मालिक के screen पर है। इसे print करके counter पर लगाएँ; customer phone से scan करेगा तो दुकान का page खुलेगा।",printBtn:"Card print करें",copyBtn:"Page link copy करें",copied:"Link copy हो गया",
+ruleH:"यह page क्यों?",ruleP1:"News reports के अनुसार, UP FSDA ने retail medical stores से कहा है कि वे दुकान का licence, pharmacist की जानकारी और हर हफ़्ते का stock एक website पर दिखाएँ और counter पर उसका QR लगाएँ।",ruleP2:"यह demo दिखाता है कि ऐसा page कैसा दिख सकता है। यह कोई सरकारी या official page नहीं है, और असली नियम अपने drug inspector या FSDA office से confirm करें।",
+ownH:"मालिक का screen (demo)",ownP:"यहाँ से हर हफ़्ते stock बदलें। Demo में बदलाव सिर्फ़ आपके इसी browser में save होते हैं; असली website में login होगा।",ownBack:"Customer page देखें",ownListH:"Stock बदलें",ownAddH:"नई दवा जोड़ें",fName:"दवा का नाम और strength",fForm:"किस रूप में",fCat:"Category",fSt:"Stock",fRx:"डॉक्टर की पर्ची ज़रूरी (Rx)",fAdd:"List में जोड़ें",saveBtn:"Stock save करें, आज की तारीख़ के साथ",resetBtn:"Demo data वापस लाएँ",saved:"Stock save हो गया, customer page पर आज की तारीख़ दिख रही है",added:"दवा list में जुड़ गई",resetDone:"Demo data वापस आ गया",delAsk:"हटाएँ",oSearch:"दवा खोजें",catSearch:"Category का नाम लिखें",catNone:"कोई category नहीं मिली",pPrev:"पिछला",pNext:"अगला",pOf:"में से",catLbl:"Category",oNone:"इस नाम की कोई दवा list में नहीं है",oOpen:"दवा खोजें",oClose:"खोज बंद करें",
+footP:"यह एक demo website है। दुकान का नाम, licence नंबर, pharmacist और stock सब काल्पनिक हैं।",footBy:"Demo बनाया:",photoTxt:"फ़ोटो",qrSign:"Scan करें"},
+hl:{ribbon:"Ye Shugam Medical Store ke liye banaya gaya ek sample (demo) hai, dukaan ki official website nahi. Licence, pharmacist aur stock ki jaankari sample hai.",store:"Shugam Medical Store",kind:"Retail chemist · Rafi Nagar, Raebareli",heroP:"Dawa hai ya nahi, yahin dekh lein. Har hafte stock ki list update hoti hai, aur dukaan ka licence aur pharmacist ki jaankari bhi yahin hai.",waBtn:"WhatsApp par poochhein",stockBtn:"Dawa khojein",mapBtn:"Raasta dekhein",
+navStock:"Hafte ka stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Samay aur pata",navQr:"Counter QR",navOwner:"Owner login (demo)",
+open:"Abhi khula hai",closed:"Abhi band hai",openTill:"baje tak",opensAt:"Khulega",
+licH:"Dukaan aur licence",lName:"Dukaan ka naam",lNo:"Drug licence no.",lValid:"Licence valid",lValidV:"31 March 2029 tak (sample)",lHolder:"Licensee",lHolderV:"Ramesh Kumar",lAddr:"Pata",addr:"Rafi Nagar, Aspatal Chauraha, Raebareli 229001",sample:"sample",
+phH:"Registered pharmacist",phName:"Priya Verma",phQual:"D.Pharm",phReg:"Registration no.",phDuty:"Duty ka samay",phDutyV:"Mon se Sat, subah 9 se raat 9",phAsk:"Salah",phAskV:"Dawa kaise aur kab leni hai, counter par poochhein",phShort:"Pharmacist",
+hrsH:"Khulne ka samay aur pata",days:["Ravivar","Somvar","Mangalvar","Budhvar","Guruvar","Shukravar","Shanivar"],closedDay:"Band",
+stockH:"Is hafte ka stock",updLbl:"Pichhla update:",updNext:"Har Somvar naya update",search:"Dawa ka naam likhein, jaise Paracetamol",
+cats:{all:"Sab",fever:"Bukhar / dard",anti:"Antibiotic",sugar:"Sugar",bp:"BP / dil",stomach:"Pet",allergy:"Allergy / sardi",vit:"Vitamin",kids:"Bachchon ki"},
+forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / Gel",drop:"Drops",sach:"Sachet"},
+st:{in:"Available",low:"Kam bacha",out:"Abhi nahi"},count:"dawaiyan",none:"Is naam ki dawa list mein nahi hai. WhatsApp par poochh lein.",askOne:"WhatsApp par poochhein",more:"Aur dekhein",less:"Kam dekhein",
+rxNote:"Rx wali dawaiyan sirf doctor ki parchi par milengi. Stock roz badalta hai, isliye aane se pehle WhatsApp par poochh lein.",
+waMsg:"Namaste, kya aapke yahan ye dawa milegi: ",waGeneral:"Namaste, mujhe ek dawa ke baare mein poochhna hai.",
+qrH:"Counter ke liye QR card",qrScan:"Scan karein: licence, pharmacist aur is hafte ka stock",qrP:"Ye card sirf owner ke screen par hai. Ise print karke counter par lagayein; customer phone se scan karega to dukaan ka page khulega.",printBtn:"Card print karein",copyBtn:"Page link copy karein",copied:"Link copy ho gaya",
+ruleH:"Ye page kyon?",ruleP1:"News reports ke anusaar, UP FSDA ne retail medical stores se kaha hai ki woh dukaan ka licence, pharmacist ki jaankari aur har hafte ka stock ek website par dikhayein aur counter par uska QR lagayein.",ruleP2:"Ye demo dikhata hai ki aisa page kaisa dikh sakta hai. Ye koi sarkari ya official page nahi hai, aur asli niyam apne drug inspector ya FSDA office se confirm karein.",
+ownH:"Owner ka screen (demo)",ownP:"Yahan se har hafte stock badlein. Demo mein badlav sirf aapke isi browser mein save hote hain; asli website mein login hoga.",ownBack:"Customer page dekhein",ownListH:"Stock badlein",ownAddH:"Nayi dawa jodein",fName:"Dawa ka naam aur strength",fForm:"Kis roop mein",fCat:"Category",fSt:"Stock",fRx:"Doctor ki parchi zaroori (Rx)",fAdd:"List mein jodein",saveBtn:"Stock save karein, aaj ki date ke saath",resetBtn:"Demo data wapas layein",saved:"Stock save ho gaya, customer page par aaj ki date dikh rahi hai",added:"Dawa list mein jud gayi",resetDone:"Demo data wapas aa gaya",delAsk:"Hatayein",oSearch:"Dawa khojein",catSearch:"Category ka naam likhein",catNone:"Koi category nahi mili",pPrev:"Pichhla",pNext:"Agla",pOf:"mein se",catLbl:"Category",oNone:"Is naam ki koi dawa list mein nahi hai",oOpen:"Dawa khojein",oClose:"Khoj band karein",
+footP:"Ye ek demo website hai. Dukaan ka naam, licence number, pharmacist aur stock sab kaalpanik hain.",footBy:"Demo banaya:",photoTxt:"Photo",qrSign:"Scan karein"},
+en:{ribbon:"This is a sample (demo) made for Shugam Medical Store, not the store's official website. Licence, pharmacist and stock details are samples.",store:"Shugam Medical Store",kind:"Retail chemist · Rafi Nagar, Raebareli",heroP:"Check whether a medicine is in stock before you come. The stock list is updated every week, and the store licence and pharmacist details are right here.",waBtn:"Ask on WhatsApp",stockBtn:"Find a medicine",mapBtn:"Get directions",
+navStock:"Weekly stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Hours and address",navQr:"Counter QR",navOwner:"Owner login (demo)",
+open:"Open now",closed:"Closed now",openTill:"till",opensAt:"Opens",
+licH:"Store and licence",lName:"Store name",lNo:"Drug licence no.",lValid:"Licence valid",lValidV:"Until 31 March 2029 (sample)",lHolder:"Licensee",lHolderV:"Ramesh Kumar",lAddr:"Address",addr:"Rafi Nagar, Aspatal Chauraha, Raebareli 229001",sample:"sample",
+phH:"Registered pharmacist",phName:"Priya Verma",phQual:"D.Pharm",phReg:"Registration no.",phDuty:"On duty",phDutyV:"Mon to Sat, 9 am to 9 pm",phAsk:"Advice",phAskV:"Ask at the counter how and when to take a medicine",phShort:"Pharmacist",
+hrsH:"Opening hours and address",days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],closedDay:"Closed",
+stockH:"This week's stock",updLbl:"Last updated:",updNext:"New update every Monday",search:"Type a medicine name, like Paracetamol",
+cats:{all:"All",fever:"Fever / pain",anti:"Antibiotic",sugar:"Diabetes",bp:"BP / heart",stomach:"Stomach",allergy:"Allergy / cold",vit:"Vitamins",kids:"Children"},
+forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / gel",drop:"Drops",sach:"Sachet"},
+st:{in:"In stock",low:"Low stock",out:"Out of stock"},count:"medicines",none:"This medicine isn't on the list. Ask on WhatsApp.",askOne:"Ask on WhatsApp",more:"See more",less:"See less",
+rxNote:"Rx medicines are sold only on a doctor's prescription. Stock changes daily, so ask on WhatsApp before you come.",
+waMsg:"Hello, do you have this medicine: ",waGeneral:"Hello, I have a question about a medicine.",
+qrH:"QR card for the counter",qrScan:"Scan for licence, pharmacist and this week's stock",qrP:"This card is only on the owner screen. Print it and put it on the counter; when a customer scans it, the store page opens.",printBtn:"Print the card",copyBtn:"Copy page link",copied:"Link copied",
+ruleH:"Why this page?",ruleP1:"According to news reports, UP FSDA has asked retail medical stores to show their drug licence, pharmacist details and weekly stock on a website, with its QR at the counter.",ruleP2:"This demo shows what such a page can look like. It is not a government or official page; confirm the actual rules with your drug inspector or FSDA office.",
+ownH:"Owner screen (demo)",ownP:"Change the stock here every week. In this demo, changes are saved only in this browser; the real website will have a login.",ownBack:"See customer page",ownListH:"Change stock",ownAddH:"Add a medicine",fName:"Medicine name and strength",fForm:"Form",fCat:"Category",fSt:"Stock",fRx:"Needs prescription (Rx)",fAdd:"Add to list",saveBtn:"Save stock with today's date",resetBtn:"Bring back demo data",saved:"Stock saved, the customer page now shows today's date",added:"Medicine added to the list",resetDone:"Demo data is back",delAsk:"Remove",oSearch:"Search medicines",catSearch:"Type a category name",catNone:"No category found",pPrev:"Previous",pNext:"Next",pOf:"of",catLbl:"Category",oNone:"No medicine with this name in the list",oOpen:"Search medicines",oClose:"Close search",
+footP:"This is a demo website. The store name, licence number, pharmacist and stock are all fictional.",footBy:"Demo by",photoTxt:"Photo",qrSign:"Scan me"}
+};
+const SEED=[
+["Paracetamol 650 mg","tab","fever","in",0],["Paracetamol 500 mg","tab","fever","in",0],["Ibuprofen 400 mg","tab","fever","low",0],["Diclofenac gel","oint","fever","in",0],
+["Azithromycin 500 mg","tab","anti","in",1],["Amoxicillin + Clavulanic acid 625 mg","tab","anti","low",1],["Cefixime 200 mg","tab","anti","out",1],
+["Metformin 500 mg","tab","sugar","in",1],["Glimepiride 1 mg","tab","sugar","in",1],["Insulin (pen refill)","inj","sugar","low",1],
+["Amlodipine 5 mg","tab","bp","in",1],["Telmisartan 40 mg","tab","bp","in",1],["Atorvastatin 10 mg","tab","bp","out",1],
+["Pantoprazole 40 mg","tab","stomach","in",0],["ORS powder","sach","stomach","in",0],["Ondansetron 4 mg","tab","stomach","low",1],
+["Cetirizine 10 mg","tab","allergy","in",0],["Levocetirizine 5 mg","tab","allergy","in",0],["Cough syrup (dry cough)","syr","allergy","low",0],
+["Vitamin D3 60,000 IU","cap","vit","in",0],["Vitamin B-complex","cap","vit","in",0],["Calcium + Vitamin D3","tab","vit","out",0],
+["Paracetamol syrup 120 mg/5 ml","syr","kids","in",0],["Saline nasal drops","drop","kids","in",0]
+].map((r,i)=>({id:"s"+i,n:r[0],f:r[1],c:r[2],s:r[3],rx:!!r[4]}));
+const HOURS=[[9,14],[8,22],[8,22],[8,22],[8,22],[8,22],[8,22]];
+const K="shugam-demo-v1";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="hi",cat="all",data,pg=1;
+function lastMonday(){const d=new Date();d.setHours(0,0,0,0);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.getTime();}
+function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.items))return s;}catch(e){}return{items:SEED.map(x=>({...x})),upd:null};}
+function store(){try{localStorage.setItem(K,JSON.stringify(data));}catch(e){}}
+try{lang=localStorage.getItem(K+"-lang")||"hi";}catch(e){}
+{const r=new URLSearchParams(location.search).get("rang");if(/^[1-4]$/.test(r||""))document.documentElement.dataset.pal=r;}
+data=load();
+const t=k=>T[lang][k]??T.hi[k];
+function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2600);}
+function fmtDate(ms){const loc=lang==="hi"?"hi-IN":"en-IN";return new Date(ms).toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+function hh(h){if(lang==="en")return (h%12||12)+(h<12?" am":" pm");const p=h<12?(lang==="hi"?"सुबह":"subah"):h<17?(lang==="hi"?"दोपहर":"dopahar"):(lang==="hi"?"रात":"raat");return p+" "+(h%12||12);}
+function nowIST(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kolkata",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date());const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.find(x=>x.type==="weekday").value);return{d:wd,h:+p.find(x=>x.type==="hour").value%24};}
+function waLink(txt){return "https://wa.me/?text="+encodeURIComponent(txt);}
+function renderStatus(){const n=nowIST(),[o,c]=HOURS[n.d],open=n.h>=o&&n.h<c;$("dot").className="dot"+(open?"":" off");
+ if(open)$("openTxt").textContent=t("open")+" · "+(lang==="en"?t("openTill")+" "+hh(c):hh(c)+" "+t("openTill"));
+ else{let d=n.d,h=n.h>=c?null:o;if(h===null){d=(n.d+1)%7;h=HOURS[d][0];}$("openTxt").textContent=t("closed")+" · "+t("opensAt")+" "+(d!==n.d?t("days")[d]+" ":"")+hh(h);}
+ $("hrsBody").innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===n.d?"today":""}"><td>${esc(t("days")[d])}</td><td>${esc(hh(HOURS[d][0]))} – ${esc(hh(HOURS[d][1]))}</td></tr>`).join("");}
+const CCOL={all:"var(--g)",fever:"#e0604d",anti:"#7b5cd6",sugar:"#f2a516",bp:"#c8341f",stomach:"#2f9e8f",allergy:"#4c9be8",vit:"#e58a00",kids:"#e05a9b"};
+function catCount(c){return c==="all"?data.items.length:data.items.filter(x=>x.c===c).length;}
+function renderChips(){const ks=Object.keys(T.hi.cats),dot=c=>`<i class="cdot" style="background:${CCOL[c]}"></i>`;
+ $("chips").innerHTML=ks.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${dot(c)}${esc(t("cats")[c])}<span class="cn">${catCount(c)}</span></button>`).join("");
+ $("catBtn").innerHTML=`${dot(cat)}<span class="lbl"><small>${esc(t("catLbl"))}</small>${esc(t("cats")[cat])}</span><span class="cn">${catCount(cat)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+ renderCatList();}
+function renderCatList(){const dot=c=>`<i class="cdot" style="background:${CCOL[c]}"></i>`,cq=$("catQ").value.trim().toLowerCase();
+ const ks=Object.keys(T.hi.cats).filter(c=>!cq||["hi","hl","en"].some(l=>T[l].cats[c].toLowerCase().includes(cq)));
+ $("catList").innerHTML=ks.length?ks.map(c=>`<button type="button" role="option" data-c="${c}" aria-selected="${c===cat}">${dot(c)}<span class="t">${esc(t("cats")[c])}</span><span class="cn">${catCount(c)}</span></button>`).join(""):`<div class="catnone">${esc(t("catNone"))}</div>`;}
+function catOpen(o){$("catdd").classList.toggle("open",o);$("catMenu").hidden=!o;$("catBtn").setAttribute("aria-expanded",o);if(!o&&$("catQ").value){$("catQ").value="";renderCatList();}if(o&&matchMedia("(min-width:861px)").matches)setTimeout(()=>$("catQ").focus(),50);}
+const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.2z"/></svg>';
+function renderList(){renderChips();const q=$("q").value.trim().toLowerCase();
+ const items=data.items.filter(x=>(cat==="all"||x.c===cat)&&(!q||x.n.toLowerCase().includes(q)));
+ const cnt={in:0,low:0,out:0};items.forEach(x=>cnt[x.s]++);
+ $("sum").innerHTML=`<span style="background:var(--line)">${items.length} ${esc(t("count"))}</span>`+["in","low","out"].map(s=>`<span class="st ${s}">${esc(t("st")[s])}: ${cnt[s]}</span>`).join("");
+ const PER=8,pages=Math.max(1,Math.ceil(items.length/PER));pg=Math.min(Math.max(1,pg),pages);const shown=items.slice((pg-1)*PER,pg*PER);
+ const pr=$("pager");pr.hidden=pages<2;if(pages>1){let nums="";for(let i=1;i<=pages;i++)nums+=`<button type="button" data-p="${i}"${i===pg?' aria-current="page"':""}>${i}</button>`;
+  pr.innerHTML=`<button type="button" class="pa" data-p="${pg-1}" aria-label="${esc(t("pPrev"))}" title="${esc(t("pPrev"))}"${pg===1?" disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="pn">${nums}</div><button type="button" class="pa" data-p="${pg+1}" aria-label="${esc(t("pNext"))}" title="${esc(t("pNext"))}"${pg===pages?" disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><span class="pi">${(pg-1)*PER+1}–${Math.min(pg*PER,items.length)} ${esc(t("pOf"))} ${items.length}</span>`;}
+ $("list").innerHTML=items.length?shown.map(x=>`<div class="med"><div class="mt"><div class="nm"><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}</div><div class="sub"><small>${esc(t("forms")[x.f]||x.f)} · ${esc(t("cats")[x.c]||"")}</small><button type="button" class="more" aria-expanded="false">⋯ ${esc(t("more"))}</button></div></div><span class="st ${x.s}">${esc(t("st")[x.s])}</span>${x.s!=="in"?`<a class="waI" href="${waLink(t("waMsg")+x.n)}" target="_blank" rel="noopener" aria-label="${esc(t("askOne"))}: ${esc(x.n)}" title="${esc(t("askOne"))}">${WAI}</a>`:"<span></span>"}</div>`).join("")
+ :`<div class="empty">${esc(t("none"))}${q?`<br><a class="ask" style="text-decoration:underline" href="${waLink(t("waMsg")+$("q").value.trim())}" target="_blank" rel="noopener">${esc(t("askOne"))}</a>`:""}</div>`;
+ markLong();
+ $("updDate").textContent=fmtDate(data.upd||lastMonday());}
+function markLong(){document.querySelectorAll("#list .med:not(.open)").forEach(m=>{const o=[...m.querySelectorAll("b,small")].some(e=>e.scrollWidth>e.clientWidth+1);m.classList.toggle("long",o);});}
+const opt=(obj,sel)=>Object.keys(obj).filter(k=>k!=="all").map(k=>`<option value="${k}"${k===sel?" selected":""}>${esc(obj[k])}</option>`).join("");
+function renderOwner(){const oq=$("oq").value.trim().toLowerCase(),oi=data.items.filter(x=>!oq||x.n.toLowerCase().includes(oq));$("olist").innerHTML=oi.length?oi.map(x=>`<div class="orow"><div><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}<small style="display:block;color:var(--soft);font-size:13.5px">${esc(t("forms")[x.f]||x.f)}</small></div><select data-id="${x.id}" aria-label="${esc(x.n)}">${opt(t("st"),x.s)}</select><button class="del" type="button" data-del="${x.id}" aria-label="${esc(t("delAsk"))} ${esc(x.n)}" title="${esc(t("delAsk"))}">×</button></div>`).join(""):`<div class="oempty">${esc(t("oNone"))}</div>`;
+ const keep=id=>$(id).value;const f=keep("fForm"),c=keep("fCat"),s=keep("fSt");
+ $("fForm").innerHTML=opt(t("forms"),f||"tab");$("fCat").innerHTML=opt(t("cats"),c||"fever");$("fSt").innerHTML=opt(t("st"),s||"in");}
+function drawQR(){const url=location.origin+location.pathname;try{const q=qrcode(0,"M");q.addData(url);q.make();$("qrImg").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});}catch(e){$("qrImg").textContent=url;}}
+function applyLang(){document.documentElement.lang=lang==="en"?"en":"hi";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll(".langmenu button").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===lang));$("langCur").textContent={hi:"हि",hl:"HI",en:"EN"}[lang];
+ $("q").placeholder=t("search");$("q").setAttribute("aria-label",t("search"));$("catQ").placeholder=t("catSearch");$("catQ").setAttribute("aria-label",t("catSearch"));$("oq").placeholder=t("oSearch");$("oq").setAttribute("aria-label",t("oSearch"));setOq();$("signTxt").textContent=t("store");$("qrSign").textContent=t("qrSign");$("photoTxt").textContent=t("photoTxt");
+ $("waMain").href=waLink(t("waGeneral"));document.title=t("store")+" (demo)";
+ renderStatus();renderChips();renderList();renderOwner();}
+function route(){const own=location.hash==="#owner-view";document.body.classList.toggle("own",own);if(own)scrollTo(0,0);}
+function langOpen(o){$("langMenu").hidden=!o;$("langBtn").setAttribute("aria-expanded",o);}
+$("langBtn").addEventListener("click",()=>langOpen($("langMenu").hidden));
+$("langMenu").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem(K+"-lang",lang);}catch(e){}applyLang();langOpen(false);$("langBtn").focus();});
+document.addEventListener("click",e=>{if(!e.target.closest("#langs"))langOpen(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")langOpen(false);});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;pg=1;renderChips();renderList();});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const m=b.closest(".med"),o=!m.classList.contains("open");m.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.textContent=(o?"":"⋯ ")+t(o?"less":"more");});
+addEventListener("resize",()=>markLong());
+$("pager").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;pg=+b.dataset.p;renderList();$("list").scrollTop=0;$("stock").scrollIntoView({block:"start"});});
+$("catBtn").addEventListener("click",()=>catOpen($("catMenu").hidden));
+$("catQ").addEventListener("input",renderCatList);
+$("catMenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;pg=1;renderChips();renderList();catOpen(false);$("catBtn").focus();});
+document.addEventListener("click",e=>{if(!e.target.closest("#catdd"))catOpen(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")catOpen(false);});
+$("printBtn").addEventListener("click",()=>window.print());
+$("copyBtn").addEventListener("click",()=>{const url=location.origin+location.pathname;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast(t("copied"))).catch(()=>toast(url));});
+$("olist").addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const x=data.items.find(i=>i.id===s.dataset.id);if(x){x.s=s.value;store();renderList();}});
+$("olist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;data.items=data.items.filter(i=>i.id!==b.dataset.del);store();renderOwner();renderList();});
+$("addForm").addEventListener("submit",e=>{e.preventDefault();const n=$("fName").value.trim();if(!n)return;data.items.unshift({id:"u"+Date.now(),n,f:$("fForm").value,c:$("fCat").value,s:$("fSt").value,rx:$("fRx").checked});$("fName").value="";$("fRx").checked=false;store();renderOwner();renderList();toast(t("added"));});
+$("saveBtn").addEventListener("click",()=>{data.upd=Date.now();store();renderList();toast(t("saved"));});
+$("resetBtn").addEventListener("click",()=>{data={items:SEED.map(x=>({...x})),upd:null};store();renderOwner();renderList();toast(t("resetDone"));});
+$("backPublic").addEventListener("click",e=>{e.preventDefault();history.pushState("",document.title,location.pathname+location.search);route();});
+const wide=matchMedia("(min-width:861px)"),SRCH=[{w:"osearch",h:"ohead",i:"oq",b:"oqBtn",r:()=>renderOwner()},{w:"ssearch",h:"shead",i:"q",b:"qBtn",r:()=>{pg=1;renderList();}}];
+function setOq(){SRCH.forEach(o=>{const open=wide.matches||$(o.w).classList.contains("open");$(o.i).tabIndex=open?0:-1;$(o.b).setAttribute("aria-expanded",open);$(o.b).setAttribute("aria-label",open&&!wide.matches?t("oClose"):t("oOpen"));});}
+function sToggle(o,open){$(o.w).classList.toggle("open",open);$(o.h).classList.toggle("open",open);setOq();if(open)setTimeout(()=>$(o.i).focus(),60);else{$(o.i).value="";o.r();}}
+SRCH.forEach(o=>{
+ $(o.b).addEventListener("click",()=>{if(wide.matches){$(o.i).focus();return;}sToggle(o,!$(o.w).classList.contains("open"));});
+ $(o.i).addEventListener("input",o.r);
+ $(o.i).addEventListener("keydown",e=>{if(e.key==="Escape"&&!wide.matches)sToggle(o,false);});
+ $(o.i).addEventListener("blur",()=>{if(!wide.matches&&!$(o.i).value.trim())setTimeout(()=>{if(document.activeElement!==$(o.b)&&document.activeElement!==$(o.i))sToggle(o,false);},150);});
+});
+wide.addEventListener("change",setOq);
+$("findBtn").addEventListener("click",()=>{setTimeout(()=>{if(wide.matches)$("q").focus({preventScroll:true});else sToggle(SRCH[1],true);},450);});
+addEventListener("hashchange",route);
+applyLang();drawQR();route();setInterval(renderStatus,60000);
+}
+</script>
+</body>
+</html>
