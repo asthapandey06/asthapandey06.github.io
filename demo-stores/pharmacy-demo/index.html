@@ -33,9 +33,16 @@ header .wrap{display:flex;align-items:center;gap:10px;min-height:58px;flex-wrap:
 .cross svg{width:24px;height:24px}
 header strong{font:800 19px "Baloo 2",sans-serif;line-height:1.1}
 header small{display:block;font-size:12.5px;color:#cfe8d9}
-.langs{margin-left:auto;display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
-.langs button{border:0;background:none;color:#fff;padding:6px 11px;border-radius:999px;font-size:14px;min-height:36px}
-.langs button[aria-pressed=true]{background:#fff;color:var(--gd);font-weight:600}
+.langs{margin-left:auto;position:relative}
+#langBtn{display:inline-flex;align-items:center;gap:5px;border:0;background:rgba(255,255,255,.16);color:#fff;height:36px;padding:0 11px 0 9px;border-radius:999px;font-size:13px;font-weight:600}
+#langBtn svg{width:18px;height:18px}
+#langBtn[aria-expanded=true]{background:#fff;color:var(--gd)}
+.langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:9;min-width:160px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(7,40,60,.25);padding:6px;display:grid;gap:4px;animation:pop .2s cubic-bezier(.34,1.4,.55,1);transform-origin:top right}
+.langmenu[hidden]{display:none}
+.langmenu button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-size:15px;min-height:42px;display:flex;justify-content:space-between;align-items:center}
+.langmenu button:hover{background:var(--bg)}
+.langmenu button[aria-checked=true]{background:var(--gbg);color:var(--g);font-weight:600}
+.langmenu button[aria-checked=true]::after{content:"✓"}
 html[data-pal="1"]{--g:#0e8a8f;--gd:#0b2f4e;--g2:#2cc5b4;--gl:#d6f0f0;--gbg:light-dark(#e2f4f4,#0f2a30);--line:light-dark(#dbe8ec,#22363d);--bg:light-dark(#f2f7f9,#0a141a)}
 html[data-pal="2"]{--g:#1769c9;--gd:#0b2547;--g2:#22c39b;--gl:#dceafa;--gbg:light-dark(#e6f0fb,#0f2237);--line:light-dark(#dde6f1,#23324a);--bg:light-dark(#f3f6fb,#0a1220)}
 html[data-pal="3"]{--g:#0b7a4b;--gd:#13305c;--g2:#2fb37a;--gl:#d8efe2;--gbg:light-dark(#e3f3ea,#10301f)}
@@ -202,8 +209,11 @@ body.own #owner{display:block}
  <div class="wrap">
   <div class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" style="fill:var(--g)"/></svg></div>
   <div><strong data-t="store"></strong><small data-t="kind"></small></div>
-  <div class="langs" role="group" aria-label="Language">
-   <button data-l="hi">हिंदी</button><button data-l="hl">Hinglish</button><button data-l="en">English</button>
+  <div class="langs" id="langs">
+   <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / भाषा" title="Language / भाषा"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="langCur">हि</span></button>
+   <div class="langmenu" id="langMenu" hidden>
+    <button type="button" data-l="hi">हिंदी</button><button type="button" data-l="hl">Hinglish</button><button type="button" data-l="en">English</button>
+   </div>
   </div>
  </div>
 </header>
@@ -478,12 +488,16 @@ function renderOwner(){const oq=$("oq").value.trim().toLowerCase(),oi=data.items
 function drawQR(){const url=location.origin+location.pathname;try{const q=qrcode(0,"M");q.addData(url);q.make();$("qrImg").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});}catch(e){$("qrImg").textContent=url;}}
 function applyLang(){document.documentElement.lang=lang==="en"?"en":"hi";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
- document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+ document.querySelectorAll(".langmenu button").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===lang));$("langCur").textContent={hi:"हि",hl:"HI",en:"EN"}[lang];
  $("q").placeholder=t("search");$("q").setAttribute("aria-label",t("search"));$("catQ").placeholder=t("catSearch");$("catQ").setAttribute("aria-label",t("catSearch"));$("oq").placeholder=t("oSearch");$("oq").setAttribute("aria-label",t("oSearch"));setOq();$("signTxt").textContent=t("store");$("qrSign").textContent=t("qrSign");$("photoTxt").textContent=t("photoTxt");
  $("waMain").href=waLink(t("waGeneral"));document.title=t("store")+" (demo)";
  renderStatus();renderChips();renderList();renderOwner();}
 function route(){const own=location.hash==="#owner-view";document.body.classList.toggle("own",own);if(own)scrollTo(0,0);}
-document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem(K+"-lang",lang);}catch(e){}applyLang();});
+function langOpen(o){$("langMenu").hidden=!o;$("langBtn").setAttribute("aria-expanded",o);}
+$("langBtn").addEventListener("click",()=>langOpen($("langMenu").hidden));
+$("langMenu").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem(K+"-lang",lang);}catch(e){}applyLang();langOpen(false);$("langBtn").focus();});
+document.addEventListener("click",e=>{if(!e.target.closest("#langs"))langOpen(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")langOpen(false);});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;pg=1;renderChips();renderList();});
 $("pager").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;pg=+b.dataset.p;renderList();$("list").scrollTop=0;$("stock").scrollIntoView({block:"start"});});
 $("catBtn").addEventListener("click",()=>catOpen($("catMenu").hidden));
