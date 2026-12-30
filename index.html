@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
 <style>
   :root {
     color-scheme: dark;
@@ -454,7 +457,7 @@
   .marquee { position: relative; overflow: hidden; padding: 22px 0; border-block: 1px solid var(--line); background: rgba(var(--ink-rgb), .015);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
   .marquee-track { display: flex; gap: 56px; width: max-content; animation: scroll 40s linear infinite; }
-  .marquee span { font: 600 1.05rem var(--display); color: rgba(232,236,255,.45); white-space: nowrap; letter-spacing: -.01em; }
+  .marquee span { font: 600 1.05rem var(--display); color: rgba(var(--ink-rgb), .5); white-space: nowrap; letter-spacing: -.01em; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
   @keyframes scroll { to { transform: translateX(-50%); } }
 
@@ -657,6 +660,46 @@
     .aurora span, .marquee-track, .grad, .status i { animation: none !important; }
     .reveal { opacity: 1; transform: none; }
   }
+
+  /* =====================================================================
+     Slate & Sage: light mode, matte finish, theme switch
+     ===================================================================== */
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --void-rgb: 238,240,242; --panel-rgb: 252,252,253; --panel2-rgb: 245,246,248;
+    --line-rgb: 204,209,215; --ink-rgb: 29,33,38;
+    --a1-rgb: 72,112,85; --a2-rgb: 119,96,64; --bad-rgb: 164,82,63;
+    --void: #eef0f2; --panel: #fcfcfd; --panel-2: #f5f6f8; --line: #ccd1d7;
+    --text: #1d2126; --text-soft: #3a424a; --muted: #57616b;
+    --a1: #487055; --a1-hi: #3b5d47; --a2: #776040; --bad: #a4523f; --ok: #487055;
+    --on-accent: #fcfcfd;
+  }
+  .theme-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; cursor: pointer;
+    background: transparent; color: var(--muted); border: 1px solid var(--line); transition: color .2s, border-color .2s, background .2s; }
+  .theme-toggle:hover { color: var(--text); border-color: var(--muted); background: rgba(var(--ink-rgb), .06); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  .theme-toggle .i-sun { display: none; }
+  :root[data-theme="light"] .theme-toggle .i-sun { display: block; }
+  :root[data-theme="light"] .theme-toggle .i-moon { display: none; }
+  @media (max-width: 720px) { .nav { gap: 12px; } }
+  :root[data-theme="light"] .top .wrap { box-shadow: 0 1px 0 var(--line); }
+
+  /* Matte finish: flat fills, no glow, no blur blobs */
+  .aurora { display: none; }
+  body::before { display: none; }
+  .btn, .btn.glow, .btn.glow:hover, .card-x:hover, .glass, .cta-card, .term { box-shadow: none !important; }
+  .btn.glow, .btn.glow:hover { background: var(--a1) !important; color: var(--on-accent); }
+  .btn.glow:hover { background: var(--a1-hi) !important; }
+  .grad { background: none !important; -webkit-text-fill-color: currentColor; color: var(--a1); animation: none; }
+  .logo { background: var(--a1); color: var(--on-accent); }
+  ::selection { background: rgba(var(--a1-rgb), .35); color: var(--text); }
+  canvas#net { background: var(--panel) !important; }
+  .card, .sys, .engine, .panel, .oa, .mini, .vs > div, .live .card, .jwt > div:first-child,
+  .card-x, .steps li, .hero-facts div, .glass, .proj-visual, .cta-card { background: var(--panel) !important; background-image: none !important; }
+  .contact { background: none; }
+  .hero::before, .hero::after, .cta-card::after, .card-x::before { background: none !important; background-image: none !important; }
+  .marquee { background: none; }
+  .status { background: rgba(var(--a1-rgb), .08); border-color: rgba(var(--a1-rgb), .3); color: var(--text); }
 </style>
 </head>
 <body>
@@ -671,6 +714,10 @@
       <a href="#work">Projects</a>
       <a href="#sync">Demos</a>
       <a href="#process">Process</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
       <a class="btn small" href="#contact">Hire me <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
     </nav>
   </div>
@@ -697,7 +744,7 @@
 
       <div class="net-box glass">
         <canvas id="net" role="img" aria-label="Animated diagram. Data flows both ways between stores (Shopify, WooCommerce) and business systems (HubSpot, Dynamics 365, Business Central) through a queue. A failed delivery pauses and retries on its own."></canvas>
-        <p class="net-info" id="net-info" aria-live="polite"><strong>Simulation.</strong> Data flows both ways through a queue: cyan dots start on the store side, amber dots on the CRM and ERP side. If an app is down, the delivery waits and retries on its own. Select a node to see what I connect.</p>
+        <p class="net-info" id="net-info" aria-live="polite"><strong>Simulation.</strong> Data flows both ways through a queue: green dots start on the store side, brass dots on the CRM and ERP side. If an app is down, the delivery waits and retries on its own. Select a node to see what I connect.</p>
       </div>
     </div>
   </section>
@@ -1090,6 +1137,12 @@
     panel: col('--panel'), line: col('--line'), text: col('--text'), muted: col('--muted'),
     cyan: col('--cyan'), violet: col('--violet'), amber: col('--amber'), coral: col('--coral')
   };
+  window.addEventListener('themechange', () => {
+    const cs = getComputedStyle(document.documentElement);
+    const g = n => cs.getPropertyValue(n).trim();
+    Object.assign(C, { panel: g('--panel'), line: g('--line'), text: g('--text'), muted: g('--muted'),
+      cyan: g('--cyan'), violet: g('--violet'), amber: g('--amber'), coral: g('--coral') });
+  });
   const FONT = '"Figtree", "Segoe UI", system-ui, sans-serif';
   const DEFAULT_INFO = info.innerHTML;
 
@@ -2126,6 +2179,20 @@
     } catch (err) {
       say('Sorry, that did not send. Please email me at ' + TO_EMAIL + ' instead.', 'err');
     } finally { clearTimeout(t); btn.disabled = false; }
+  });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle'); if(!b) return;
+  function label(){var l=document.documentElement.getAttribute('data-theme')==='light';b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',l?'#eef0f2':'#161a1d');}
+  label();
+  b.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+    label(); window.dispatchEvent(new Event('themechange'));
   });
 })();
 </script>
