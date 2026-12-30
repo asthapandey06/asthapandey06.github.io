@@ -178,12 +178,13 @@ body.own #owner{display:block}
 @media(prefers-reduced-motion:reduce){.catmenu{animation:none}.catdd>button svg{transition:none}}
 #list{max-height:min(60vh,500px);overflow-y:auto;padding-right:6px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--g) var(--gbg);border-radius:12px}
 #list::-webkit-scrollbar{width:8px}#list::-webkit-scrollbar-track{background:var(--gbg);border-radius:8px}#list::-webkit-scrollbar-thumb{background:var(--g);border-radius:8px}
-.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
 .pager[hidden]{display:none}
-.pager .pn{display:flex;gap:6px;flex-wrap:wrap}
-.pager button{min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px}
+.pager .pn{display:flex;gap:4px;flex-wrap:wrap}
+.pager button{min-width:34px;height:34px;padding:0 8px;border-radius:10px;display:inline-grid;place-items:center;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px}
 .pager button[aria-current=page]{background:var(--g);color:#fff;border-color:var(--g)}
 .pager button:disabled{opacity:.4;cursor:default}
+.pager .pa{border-radius:50%;padding:0;width:34px;color:var(--g)}.pager .pa svg{width:16px;height:16px}.pager .pa:not(:disabled):hover{background:var(--gbg)}
 .pager .pi{font-size:13.5px;color:var(--soft);flex-basis:100%;text-align:center}
 .savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 16px;margin-bottom:10px;border-top:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9;display:none;max-width:90vw;text-align:center}
@@ -466,7 +467,7 @@ function renderList(){renderChips();const q=$("q").value.trim().toLowerCase();
  $("sum").innerHTML=`<span style="background:var(--line)">${items.length} ${esc(t("count"))}</span>`+["in","low","out"].map(s=>`<span class="st ${s}">${esc(t("st")[s])}: ${cnt[s]}</span>`).join("");
  const PER=8,pages=Math.max(1,Math.ceil(items.length/PER));pg=Math.min(Math.max(1,pg),pages);const shown=items.slice((pg-1)*PER,pg*PER);
  const pr=$("pager");pr.hidden=pages<2;if(pages>1){let nums="";for(let i=1;i<=pages;i++)nums+=`<button type="button" data-p="${i}"${i===pg?' aria-current="page"':""}>${i}</button>`;
-  pr.innerHTML=`<button type="button" data-p="${pg-1}"${pg===1?" disabled":""}>‹ ${esc(t("pPrev"))}</button><div class="pn">${nums}</div><button type="button" data-p="${pg+1}"${pg===pages?" disabled":""}>${esc(t("pNext"))} ›</button><span class="pi">${(pg-1)*PER+1}–${Math.min(pg*PER,items.length)} ${esc(t("pOf"))} ${items.length}</span>`;}
+  pr.innerHTML=`<button type="button" class="pa" data-p="${pg-1}" aria-label="${esc(t("pPrev"))}" title="${esc(t("pPrev"))}"${pg===1?" disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="pn">${nums}</div><button type="button" class="pa" data-p="${pg+1}" aria-label="${esc(t("pNext"))}" title="${esc(t("pNext"))}"${pg===pages?" disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><span class="pi">${(pg-1)*PER+1}–${Math.min(pg*PER,items.length)} ${esc(t("pOf"))} ${items.length}</span>`;}
  $("list").innerHTML=items.length?shown.map(x=>`<div class="med"><div><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}<small>${esc(t("forms")[x.f]||x.f)} · ${esc(t("cats")[x.c]||"")}</small></div><span class="st ${x.s}">${esc(t("st")[x.s])}</span>${x.s!=="in"?`<a class="ask" href="${waLink(t("waMsg")+x.n)}" target="_blank" rel="noopener">${esc(t("askOne"))}</a>`:""}</div>`).join("")
  :`<div class="empty">${esc(t("none"))}${q?`<br><a class="ask" style="text-decoration:underline" href="${waLink(t("waMsg")+$("q").value.trim())}" target="_blank" rel="noopener">${esc(t("askOne"))}</a>`:""}</div>`;
  $("updDate").textContent=fmtDate(data.upd||lastMonday());}
