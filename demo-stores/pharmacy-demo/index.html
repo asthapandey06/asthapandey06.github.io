@@ -183,7 +183,7 @@ body.own #owner{display:block}
 </div>
 
 <div class="wrap"><nav class="quick" aria-label="Sections">
- <a href="#stock" data-t="navStock"></a><a href="#licence" data-t="navLic"></a><a href="#pharmacist" data-t="navPh"></a><a href="#hours" data-t="navHrs"></a><a href="#qr" data-t="navQr"></a><a href="#owner-view" id="ownerLink" data-t="navOwner"></a>
+ <a href="#stock" data-t="navStock"></a><a href="#licence" data-t="navLic"></a><a href="#pharmacist" data-t="navPh"></a><a href="#hours" data-t="navHrs"></a>
 </nav></div>
 
 <main id="public">
@@ -233,22 +233,6 @@ body.own #owner{display:block}
     <p class="fine" data-t="rxNote"></p>
    </section>
 
-   <section class="card" id="qr">
-    <h2 data-t="qrH"></h2>
-    <div class="qrbox">
-     <div class="qcard" id="qrcard">
-      <div class="top" data-t="store"></div>
-      <div class="qr" id="qrImg"></div>
-      <p class="big" data-t="qrScan"></p>
-      <p><span data-t="lNo"></span>: UP/LKO/20B-21B/0000</p>
-      <p><span data-t="phShort"></span>: <span data-t="phName"></span></p>
-     </div>
-     <div>
-      <p style="margin-top:0" data-t="qrP"></p>
-      <div class="acts"><button class="btn pr" id="printBtn" data-t="printBtn"></button><button class="btn ol" id="copyBtn" data-t="copyBtn"></button></div>
-     </div>
-    </div>
-   </section>
 
    <section class="card rule">
     <h2 data-t="ruleH"></h2>
@@ -265,6 +249,22 @@ body.own #owner{display:block}
    <div><h1 data-t="ownH"></h1><p style="margin:4px 0 0;color:var(--soft)" data-t="ownP"></p></div>
    <a class="btn ol" href="#top" id="backPublic" data-t="ownBack"></a>
   </div>
+   <section class="card" id="qr" style="margin-bottom:16px">
+    <h2 data-t="qrH"></h2>
+    <div class="qrbox">
+     <div class="qcard" id="qrcard">
+      <div class="top" data-t="store"></div>
+      <div class="qr" id="qrImg"></div>
+      <p class="big" data-t="qrScan"></p>
+      <p><span data-t="lNo"></span>: UP/LKO/20B-21B/0000</p>
+      <p><span data-t="phShort"></span>: <span data-t="phName"></span></p>
+     </div>
+     <div>
+      <p style="margin-top:0" data-t="qrP"></p>
+      <div class="acts"><button class="btn pr" id="printBtn" data-t="printBtn"></button><button class="btn ol" id="copyBtn" data-t="copyBtn"></button></div>
+     </div>
+    </div>
+   </section>
   <section class="card" style="margin-bottom:16px">
    <h2 data-t="ownAddH"></h2>
    <form class="add" id="addForm">
@@ -290,6 +290,7 @@ body.own #owner{display:block}
 <footer>
  <div class="wrap">
   <p style="margin:0 0 8px" data-t="footP"></p>
+  <p style="margin:0 0 8px"><a href="#owner-view" id="ownerLink" data-t="navOwner"></a></p>
   <p style="margin:0"><span data-t="footBy"></span> <a href="https://asthapandey06.github.io/">Astha P. Shukla</a></p>
  </div>
 </footer>
@@ -300,7 +301,7 @@ body.own #owner{display:block}
 {
 const T={
 hi:{ribbon:"यह एक demo website है। दुकान, licence नंबर और pharmacist की सारी जानकारी नमूना (sample) है।",store:"नवजीवन मेडिकल स्टोर",kind:"Retail chemist · हज़रतगंज, लखनऊ",heroP:"दवा है या नहीं, यहीं देख लें। हर हफ़्ते stock की list update होती है, और दुकान का licence व pharmacist की जानकारी भी यहीं है।",waBtn:"WhatsApp पर पूछें",stockBtn:"दवा खोजें",mapBtn:"रास्ता देखें",
-navStock:"हफ़्ते का stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"समय और पता",navQr:"Counter QR",navOwner:"मालिक screen",
+navStock:"हफ़्ते का stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"समय और पता",navQr:"Counter QR",navOwner:"मालिक login (demo)",
 open:"अभी खुला है",closed:"अभी बंद है",openTill:"बजे तक",opensAt:"खुलेगा",
 licH:"दुकान और licence",lName:"दुकान का नाम",lNo:"Drug licence नं.",lValid:"Licence वैध",lValidV:"31 मार्च 2029 तक (sample)",lHolder:"Licensee",lHolderV:"रमेश कुमार",lAddr:"पता",addr:"दुकान नं. 7, Sample Market, हज़रतगंज, लखनऊ 226001",sample:"sample",
 phH:"Registered pharmacist",phName:"प्रिया वर्मा",phQual:"D.Pharm",phReg:"Registration नं.",phDuty:"Duty का समय",phDutyV:"सोम से शनि, सुबह 9 से रात 9",phAsk:"सलाह",phAskV:"दवा कैसे और कब लेनी है, counter पर पूछें",phShort:"Pharmacist",
@@ -311,12 +312,12 @@ forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / Gel"
 st:{in:"उपलब्ध",low:"कम बचा",out:"अभी नहीं"},count:"दवाएँ",none:"इस नाम की दवा list में नहीं है। WhatsApp पर पूछ लें।",askOne:"WhatsApp पर पूछें",
 rxNote:"Rx वाली दवाएँ सिर्फ़ डॉक्टर की पर्ची पर मिलेंगी। Stock रोज़ बदलता है, इसलिए आने से पहले WhatsApp पर पूछ लें।",
 waMsg:"नमस्ते, क्या आपके यहाँ यह दवा मिलेगी: ",waGeneral:"नमस्ते, मुझे एक दवा के बारे में पूछना है।",
-qrH:"Counter के लिए QR card",qrScan:"Scan करें: licence, pharmacist और इस हफ़्ते का stock",qrP:"यह card print करके counter पर लगाया जा सकता है। Customer phone से scan करेगा तो यही page खुलेगा।",printBtn:"Card print करें",copyBtn:"Page link copy करें",copied:"Link copy हो गया",
+qrH:"Counter के लिए QR card",qrScan:"Scan करें: licence, pharmacist और इस हफ़्ते का stock",qrP:"यह card सिर्फ़ मालिक के screen पर है। इसे print करके counter पर लगाएँ; customer phone से scan करेगा तो दुकान का page खुलेगा।",printBtn:"Card print करें",copyBtn:"Page link copy करें",copied:"Link copy हो गया",
 ruleH:"यह page क्यों?",ruleP1:"News reports के अनुसार, UP FSDA ने retail medical stores से कहा है कि वे दुकान का licence, pharmacist की जानकारी और हर हफ़्ते का stock एक website पर दिखाएँ और counter पर उसका QR लगाएँ।",ruleP2:"यह demo दिखाता है कि ऐसा page कैसा दिख सकता है। यह कोई सरकारी या official page नहीं है, और असली नियम अपने drug inspector या FSDA office से confirm करें।",
 ownH:"मालिक का screen (demo)",ownP:"यहाँ से हर हफ़्ते stock बदलें। Demo में बदलाव सिर्फ़ आपके इसी browser में save होते हैं; असली website में login होगा।",ownBack:"Customer page देखें",ownListH:"Stock बदलें",ownAddH:"नई दवा जोड़ें",fName:"दवा का नाम और strength",fForm:"किस रूप में",fCat:"Category",fSt:"Stock",fRx:"डॉक्टर की पर्ची ज़रूरी (Rx)",fAdd:"List में जोड़ें",saveBtn:"Stock save करें, आज की तारीख़ के साथ",resetBtn:"Demo data वापस लाएँ",saved:"Stock save हो गया, customer page पर आज की तारीख़ दिख रही है",added:"दवा list में जुड़ गई",resetDone:"Demo data वापस आ गया",delAsk:"हटाएँ",
 footP:"यह एक demo website है। दुकान का नाम, licence नंबर, pharmacist और stock सब काल्पनिक हैं।",footBy:"Demo बनाया:",photoTxt:"फ़ोटो",qrSign:"Scan करें"},
 hl:{ribbon:"Ye ek demo website hai. Dukaan, licence number aur pharmacist ki saari jaankari sample hai.",store:"Navjeevan Medical Store",kind:"Retail chemist · Hazratganj, Lucknow",heroP:"Dawa hai ya nahi, yahin dekh lein. Har hafte stock ki list update hoti hai, aur dukaan ka licence aur pharmacist ki jaankari bhi yahin hai.",waBtn:"WhatsApp par poochhein",stockBtn:"Dawa khojein",mapBtn:"Raasta dekhein",
-navStock:"Hafte ka stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Samay aur pata",navQr:"Counter QR",navOwner:"Owner screen",
+navStock:"Hafte ka stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Samay aur pata",navQr:"Counter QR",navOwner:"Owner login (demo)",
 open:"Abhi khula hai",closed:"Abhi band hai",openTill:"baje tak",opensAt:"Khulega",
 licH:"Dukaan aur licence",lName:"Dukaan ka naam",lNo:"Drug licence no.",lValid:"Licence valid",lValidV:"31 March 2029 tak (sample)",lHolder:"Licensee",lHolderV:"Ramesh Kumar",lAddr:"Pata",addr:"Shop no. 7, Sample Market, Hazratganj, Lucknow 226001",sample:"sample",
 phH:"Registered pharmacist",phName:"Priya Verma",phQual:"D.Pharm",phReg:"Registration no.",phDuty:"Duty ka samay",phDutyV:"Mon se Sat, subah 9 se raat 9",phAsk:"Salah",phAskV:"Dawa kaise aur kab leni hai, counter par poochhein",phShort:"Pharmacist",
@@ -327,12 +328,12 @@ forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / Gel"
 st:{in:"Available",low:"Kam bacha",out:"Abhi nahi"},count:"dawaiyan",none:"Is naam ki dawa list mein nahi hai. WhatsApp par poochh lein.",askOne:"WhatsApp par poochhein",
 rxNote:"Rx wali dawaiyan sirf doctor ki parchi par milengi. Stock roz badalta hai, isliye aane se pehle WhatsApp par poochh lein.",
 waMsg:"Namaste, kya aapke yahan ye dawa milegi: ",waGeneral:"Namaste, mujhe ek dawa ke baare mein poochhna hai.",
-qrH:"Counter ke liye QR card",qrScan:"Scan karein: licence, pharmacist aur is hafte ka stock",qrP:"Ye card print karke counter par lagaya ja sakta hai. Customer phone se scan karega to yahi page khulega.",printBtn:"Card print karein",copyBtn:"Page link copy karein",copied:"Link copy ho gaya",
+qrH:"Counter ke liye QR card",qrScan:"Scan karein: licence, pharmacist aur is hafte ka stock",qrP:"Ye card sirf owner ke screen par hai. Ise print karke counter par lagayein; customer phone se scan karega to dukaan ka page khulega.",printBtn:"Card print karein",copyBtn:"Page link copy karein",copied:"Link copy ho gaya",
 ruleH:"Ye page kyon?",ruleP1:"News reports ke anusaar, UP FSDA ne retail medical stores se kaha hai ki woh dukaan ka licence, pharmacist ki jaankari aur har hafte ka stock ek website par dikhayein aur counter par uska QR lagayein.",ruleP2:"Ye demo dikhata hai ki aisa page kaisa dikh sakta hai. Ye koi sarkari ya official page nahi hai, aur asli niyam apne drug inspector ya FSDA office se confirm karein.",
 ownH:"Owner ka screen (demo)",ownP:"Yahan se har hafte stock badlein. Demo mein badlav sirf aapke isi browser mein save hote hain; asli website mein login hoga.",ownBack:"Customer page dekhein",ownListH:"Stock badlein",ownAddH:"Nayi dawa jodein",fName:"Dawa ka naam aur strength",fForm:"Kis roop mein",fCat:"Category",fSt:"Stock",fRx:"Doctor ki parchi zaroori (Rx)",fAdd:"List mein jodein",saveBtn:"Stock save karein, aaj ki date ke saath",resetBtn:"Demo data wapas layein",saved:"Stock save ho gaya, customer page par aaj ki date dikh rahi hai",added:"Dawa list mein jud gayi",resetDone:"Demo data wapas aa gaya",delAsk:"Hatayein",
 footP:"Ye ek demo website hai. Dukaan ka naam, licence number, pharmacist aur stock sab kaalpanik hain.",footBy:"Demo banaya:",photoTxt:"Photo",qrSign:"Scan karein"},
 en:{ribbon:"This is a demo website. The store, licence number and pharmacist details are all samples.",store:"Navjeevan Medical Store",kind:"Retail chemist · Hazratganj, Lucknow",heroP:"Check whether a medicine is in stock before you come. The stock list is updated every week, and the store licence and pharmacist details are right here.",waBtn:"Ask on WhatsApp",stockBtn:"Find a medicine",mapBtn:"Get directions",
-navStock:"Weekly stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Hours and address",navQr:"Counter QR",navOwner:"Owner screen",
+navStock:"Weekly stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Hours and address",navQr:"Counter QR",navOwner:"Owner login (demo)",
 open:"Open now",closed:"Closed now",openTill:"till",opensAt:"Opens",
 licH:"Store and licence",lName:"Store name",lNo:"Drug licence no.",lValid:"Licence valid",lValidV:"Until 31 March 2029 (sample)",lHolder:"Licensee",lHolderV:"Ramesh Kumar",lAddr:"Address",addr:"Shop no. 7, Sample Market, Hazratganj, Lucknow 226001",sample:"sample",
 phH:"Registered pharmacist",phName:"Priya Verma",phQual:"D.Pharm",phReg:"Registration no.",phDuty:"On duty",phDutyV:"Mon to Sat, 9 am to 9 pm",phAsk:"Advice",phAskV:"Ask at the counter how and when to take a medicine",phShort:"Pharmacist",
@@ -343,7 +344,7 @@ forms:{tab:"Tablet",cap:"Capsule",syr:"Syrup",inj:"Injection",oint:"Cream / gel"
 st:{in:"In stock",low:"Low stock",out:"Out of stock"},count:"medicines",none:"This medicine isn't on the list. Ask on WhatsApp.",askOne:"Ask on WhatsApp",
 rxNote:"Rx medicines are sold only on a doctor's prescription. Stock changes daily, so ask on WhatsApp before you come.",
 waMsg:"Hello, do you have this medicine: ",waGeneral:"Hello, I have a question about a medicine.",
-qrH:"QR card for the counter",qrScan:"Scan for licence, pharmacist and this week's stock",qrP:"Print this card and put it on the counter. When a customer scans it with their phone, this page opens.",printBtn:"Print the card",copyBtn:"Copy page link",copied:"Link copied",
+qrH:"QR card for the counter",qrScan:"Scan for licence, pharmacist and this week's stock",qrP:"This card is only on the owner screen. Print it and put it on the counter; when a customer scans it, the store page opens.",printBtn:"Print the card",copyBtn:"Copy page link",copied:"Link copied",
 ruleH:"Why this page?",ruleP1:"According to news reports, UP FSDA has asked retail medical stores to show their drug licence, pharmacist details and weekly stock on a website, with its QR at the counter.",ruleP2:"This demo shows what such a page can look like. It is not a government or official page; confirm the actual rules with your drug inspector or FSDA office.",
 ownH:"Owner screen (demo)",ownP:"Change the stock here every week. In this demo, changes are saved only in this browser; the real website will have a login.",ownBack:"See customer page",ownListH:"Change stock",ownAddH:"Add a medicine",fName:"Medicine name and strength",fForm:"Form",fCat:"Category",fSt:"Stock",fRx:"Needs prescription (Rx)",fAdd:"Add to list",saveBtn:"Save stock with today's date",resetBtn:"Bring back demo data",saved:"Stock saved, the customer page now shows today's date",added:"Medicine added to the list",resetDone:"Demo data is back",delAsk:"Remove",
 footP:"This is a demo website. The store name, licence number, pharmacist and stock are all fictional.",footBy:"Demo by",photoTxt:"Photo",qrSign:"Scan me"}
