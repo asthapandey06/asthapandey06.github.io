@@ -700,6 +700,21 @@
   .hero::before, .hero::after, .cta-card::after, .card-x::before { background: none !important; background-image: none !important; }
   .marquee { background: none; }
   .status { background: rgba(var(--a1-rgb), .08); border-color: rgba(var(--a1-rgb), .3); color: var(--text); }
+
+  /* Smaller buttons on phones */
+  @media (max-width: 720px) {
+    .btn { padding: 9px 16px; font-size: 0.86rem; gap: 6px; }
+    .btn.small { padding: 7px 13px; font-size: 0.82rem; }
+    .btn svg { width: 14px; height: 14px; }
+    .brand { font-size: 0.95rem; white-space: nowrap; }
+    .nav .btn { white-space: nowrap; }
+    .nav { gap: 8px; }
+    .theme-toggle { width: 32px; height: 32px; }
+    .theme-toggle svg { width: 16px; height: 16px; }
+  }
+  /* Cursor pull: buttons lean toward the pointer (mouse only) */
+  .btn { translate: var(--mx, 0px) var(--my, 0px); transition: transform .2s, box-shadow .25s, background .2s, translate .18s ease-out; }
+  @media (prefers-reduced-motion: reduce), (hover: none) { .btn { translate: none; } }
 </style>
 </head>
 <body>
@@ -2194,6 +2209,27 @@
     try{localStorage.setItem('theme',next);}catch(e){}
     label(); window.dispatchEvent(new Event('themechange'));
   });
+})();
+</script>
+<script>
+(function(){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var RANGE=90, PULL=0.32, MAX=10, queued=false, px=0, py=0, active=[];
+  function run(){
+    queued=false;
+    var next=[];
+    document.querySelectorAll('.btn:not(:disabled)').forEach(function(b){
+      var r=b.getBoundingClientRect(); if(!r.width||r.bottom<0||r.top>innerHeight) return;
+      var cx=r.left+r.width/2, cy=r.top+r.height/2, dx=px-cx, dy=py-cy;
+      var near=Math.abs(dx)<r.width/2+RANGE && Math.abs(dy)<r.height/2+RANGE;
+      if(near){
+        var x=Math.max(-MAX,Math.min(MAX,dx*PULL)), y=Math.max(-MAX,Math.min(MAX,dy*PULL));
+        b.style.setProperty('--mx',x.toFixed(1)+'px'); b.style.setProperty('--my',y.toFixed(1)+'px'); next.push(b);
+      } else if(b.style.getPropertyValue('--mx')){ b.style.removeProperty('--mx'); b.style.removeProperty('--my'); }
+    });
+  }
+  document.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; px=e.clientX; py=e.clientY; if(!queued){queued=true;requestAnimationFrame(run);} },{passive:true});
+  document.addEventListener('pointerleave',function(){ document.querySelectorAll('.btn').forEach(function(b){b.style.removeProperty('--mx');b.style.removeProperty('--my');}); });
 })();
 </script>
 </body>
