@@ -13,7 +13,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f7f4,#0b1510);--card:light-dark(#ffffff,#13221a);--ink:light-dark(#12261b,#e9f3ec);--soft:light-dark(#566b5e,#a8bcae);
---line:light-dark(#dfe9e2,#24372b);--g:#0b7a4b;--gd:#075236;--gbg:light-dark(#e3f3ea,#10301f);
+--line:light-dark(#dfe9e2,#24372b);--g:#0b7a4b;--gd:#075236;--g2:#2fb37a;--gl:#d8efe2;--gbg:light-dark(#e3f3ea,#10301f);
 --red:light-dark(#c8341f,#ff8a73);--redbg:light-dark(#fdeae6,#3a1810);--amb:light-dark(#9a6200,#ffc561);--ambbg:light-dark(#fff3d9,#33250a);--wa:#1fa855}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
@@ -180,7 +180,7 @@ body.own #owner{display:block}
 <div class="ribbon"><span data-t="ribbon"></span></div>
 <header>
  <div class="wrap">
-  <div class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b7a4b"/></svg></div>
+  <div class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" style="fill:var(--g)"/></svg></div>
   <div><strong data-t="store"></strong><small data-t="kind"></small></div>
   <div class="langs" role="group" aria-label="Language">
    <button data-l="hi">हिंदी</button><button data-l="hl">Hinglish</button><button data-l="en">English</button>
@@ -202,22 +202,22 @@ body.own #owner{display:block}
   </div>
   <div class="shop" aria-hidden="true">
    <svg viewBox="0 0 420 300">
-    <rect x="0" y="262" width="420" height="38" fill="#075236"/>
+    <rect x="0" y="262" width="420" height="38" style="fill:var(--gd)"/>
     <rect x="40" y="70" width="340" height="192" rx="6" fill="#f7fbf8"/>
     <rect x="28" y="48" width="364" height="46" rx="8" fill="#ffffff"/>
-    <text x="210" y="80" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="25" fill="#0b7a4b" id="signTxt">नवजीवन मेडिकल स्टोर</text>
-    <g transform="translate(330 6)"><rect width="52" height="52" rx="10" fill="#0b7a4b" stroke="#fff" stroke-width="4"/><path d="M20 9h12v11h11v12H32v11H20V32H9V20h11z" fill="#fff"/></g>
-    <path d="M40 94h340l-14 26H54z" fill="#0b7a4b"/>
+    <text x="210" y="80" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="25" style="fill:var(--g)" id="signTxt">नवजीवन मेडिकल स्टोर</text>
+    <g transform="translate(330 6)"><rect width="52" height="52" rx="10" style="fill:var(--g)" stroke="#fff" stroke-width="4"/><path d="M20 9h12v11h11v12H32v11H20V32H9V20h11z" fill="#fff"/></g>
+    <path d="M40 94h340l-14 26H54z" style="fill:var(--g)"/>
     <path d="M54 120h52l-6-26H40zM158 120h52l-2-26h-48zM262 120h52l2-26h-48zM366 120h-52l-4-26h70z" fill="#ffffff" opacity=".9"/>
-    <rect x="60" y="138" width="200" height="124" fill="#d8efe2"/>
-    <g fill="#0b7a4b"><rect x="72" y="150" width="176" height="6"/><rect x="72" y="190" width="176" height="6"/><rect x="72" y="230" width="176" height="6"/></g>
+    <rect x="60" y="138" width="200" height="124" style="fill:var(--gl)"/>
+    <g style="fill:var(--g)"><rect x="72" y="150" width="176" height="6"/><rect x="72" y="190" width="176" height="6"/><rect x="72" y="230" width="176" height="6"/></g>
     <g><rect x="78" y="160" width="16" height="30" rx="3" fill="#f2a516"/><rect x="98" y="166" width="22" height="24" rx="3" fill="#fff"/><rect x="124" y="158" width="14" height="32" rx="5" fill="#c8341f"/><rect x="142" y="168" width="26" height="22" rx="3" fill="#4c9be8"/><rect x="172" y="160" width="16" height="30" rx="3" fill="#fff"/><rect x="192" y="164" width="22" height="26" rx="3" fill="#f2a516"/><rect x="218" y="158" width="20" height="32" rx="6" fill="#7b5cd6"/>
-    <rect x="80" y="202" width="24" height="28" rx="3" fill="#fff"/><rect x="108" y="198" width="16" height="32" rx="6" fill="#4c9be8"/><rect x="128" y="206" width="30" height="24" rx="3" fill="#f2a516"/><rect x="162" y="200" width="18" height="30" rx="3" fill="#c8341f"/><rect x="184" y="204" width="24" height="26" rx="3" fill="#fff"/><rect x="212" y="200" width="24" height="30" rx="3" fill="#0b7a4b" opacity=".6"/></g>
-    <rect x="280" y="138" width="84" height="124" fill="#0f5c3b"/>
-    <rect x="290" y="148" width="64" height="104" rx="4" fill="#e9f6ee"/>
+    <rect x="80" y="202" width="24" height="28" rx="3" fill="#fff"/><rect x="108" y="198" width="16" height="32" rx="6" fill="#4c9be8"/><rect x="128" y="206" width="30" height="24" rx="3" fill="#f2a516"/><rect x="162" y="200" width="18" height="30" rx="3" fill="#c8341f"/><rect x="184" y="204" width="24" height="26" rx="3" fill="#fff"/><rect x="212" y="200" width="24" height="30" rx="3" style="fill:var(--g)" opacity=".6"/></g>
+    <rect x="280" y="138" width="84" height="124" style="fill:var(--gd)"/>
+    <rect x="290" y="148" width="64" height="104" rx="4" style="fill:var(--gl)"/>
     <g transform="translate(300 160)"><rect width="44" height="44" fill="#fff"/><g fill="#12261b"><rect x="3" y="3" width="12" height="12"/><rect x="29" y="3" width="12" height="12"/><rect x="3" y="29" width="12" height="12"/><rect x="19" y="19" width="6" height="6"/><rect x="29" y="29" width="5" height="5"/><rect x="36" y="36" width="5" height="5"/><rect x="19" y="5" width="5" height="8"/><rect x="5" y="19" width="8" height="5"/></g></g>
-    <text x="322" y="226" text-anchor="middle" font-family="Hind, sans-serif" font-size="11" font-weight="600" fill="#0b7a4b" id="qrSign">Scan करें</text>
-    <rect x="60" y="248" width="200" height="14" fill="#a7d4b9"/>
+    <text x="322" y="226" text-anchor="middle" font-family="Hind, sans-serif" font-size="11" font-weight="600" style="fill:var(--g)" id="qrSign">Scan करें</text>
+    <rect x="60" y="248" width="200" height="14" style="fill:var(--g2);opacity:.5"/>
    </svg>
   </div>
  </div>
@@ -244,7 +244,7 @@ body.own #owner{display:block}
    <section class="card" id="pharmacist">
     <h2 data-t="phH"></h2>
     <div class="ph">
-     <svg viewBox="0 0 96 110" role="img" aria-label="Photo placeholder"><rect width="96" height="110" fill="#d8efe2"/><circle cx="48" cy="42" r="20" fill="#8fc7a6"/><path d="M12 110c2-24 17-36 36-36s34 12 36 36z" fill="#8fc7a6"/><text x="48" y="104" text-anchor="middle" font-size="10" font-family="Hind,sans-serif" fill="#075236" id="photoTxt">फ़ोटो</text></svg>
+     <svg viewBox="0 0 96 110" role="img" aria-label="Photo placeholder"><rect width="96" height="110" style="fill:var(--gl)"/><circle cx="48" cy="42" r="20" style="fill:var(--g2);opacity:.6"/><path d="M12 110c2-24 17-36 36-36s34 12 36 36z" style="fill:var(--g2);opacity:.6"/><text x="48" y="104" text-anchor="middle" font-size="10" font-family="Hind,sans-serif" style="fill:var(--gd)" id="photoTxt">फ़ोटो</text></svg>
      <div><h3 data-t="phName"></h3><p data-t="phQual"></p><p><span data-t="phReg"></span> UPPC/00000 <span class="tag" data-t="sample"></span></p></div>
     </div>
     <dl class="kv">
@@ -418,6 +418,7 @@ function lastMonday(){const d=new Date();d.setHours(0,0,0,0);const k=(d.getDay()
 function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.items))return s;}catch(e){}return{items:SEED.map(x=>({...x})),upd:null};}
 function store(){try{localStorage.setItem(K,JSON.stringify(data));}catch(e){}}
 try{lang=localStorage.getItem(K+"-lang")||"hi";}catch(e){}
+{const r=new URLSearchParams(location.search).get("rang");if(/^[1-4]$/.test(r||""))document.documentElement.dataset.pal=r;}
 data=load();
 const t=k=>T[lang][k]??T.hi[k];
 function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2600);}
@@ -429,7 +430,7 @@ function renderStatus(){const n=nowIST(),[o,c]=HOURS[n.d],open=n.h>=o&&n.h<c;$("
  if(open)$("openTxt").textContent=t("open")+" · "+(lang==="en"?t("openTill")+" "+hh(c):hh(c)+" "+t("openTill"));
  else{let d=n.d,h=n.h>=c?null:o;if(h===null){d=(n.d+1)%7;h=HOURS[d][0];}$("openTxt").textContent=t("closed")+" · "+t("opensAt")+" "+(d!==n.d?t("days")[d]+" ":"")+hh(h);}
  $("hrsBody").innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===n.d?"today":""}"><td>${esc(t("days")[d])}</td><td>${esc(hh(HOURS[d][0]))} – ${esc(hh(HOURS[d][1]))}</td></tr>`).join("");}
-const CCOL={all:"#0b7a4b",fever:"#e0604d",anti:"#7b5cd6",sugar:"#f2a516",bp:"#c8341f",stomach:"#2f9e8f",allergy:"#4c9be8",vit:"#e58a00",kids:"#e05a9b"};
+const CCOL={all:"var(--g)",fever:"#e0604d",anti:"#7b5cd6",sugar:"#f2a516",bp:"#c8341f",stomach:"#2f9e8f",allergy:"#4c9be8",vit:"#e58a00",kids:"#e05a9b"};
 function catCount(c){return c==="all"?data.items.length:data.items.filter(x=>x.c===c).length;}
 function renderChips(){const ks=Object.keys(T.hi.cats),dot=c=>`<i class="cdot" style="background:${CCOL[c]}"></i>`;
  $("chips").innerHTML=ks.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${dot(c)}${esc(t("cats")[c])}<span class="cn">${catCount(c)}</span></button>`).join("");
@@ -468,7 +469,7 @@ $("olist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");i
 $("addForm").addEventListener("submit",e=>{e.preventDefault();const n=$("fName").value.trim();if(!n)return;data.items.unshift({id:"u"+Date.now(),n,f:$("fForm").value,c:$("fCat").value,s:$("fSt").value,rx:$("fRx").checked});$("fName").value="";$("fRx").checked=false;store();renderOwner();renderList();toast(t("added"));});
 $("saveBtn").addEventListener("click",()=>{data.upd=Date.now();store();renderList();toast(t("saved"));});
 $("resetBtn").addEventListener("click",()=>{data={items:SEED.map(x=>({...x})),upd:null};store();renderOwner();renderList();toast(t("resetDone"));});
-$("backPublic").addEventListener("click",e=>{e.preventDefault();history.pushState("",document.title,location.pathname);route();});
+$("backPublic").addEventListener("click",e=>{e.preventDefault();history.pushState("",document.title,location.pathname+location.search);route();});
 const wide=matchMedia("(min-width:861px)"),SRCH=[{w:"osearch",h:"ohead",i:"oq",b:"oqBtn",r:()=>renderOwner()},{w:"ssearch",h:"shead",i:"q",b:"qBtn",r:()=>renderList()}];
 function setOq(){SRCH.forEach(o=>{const open=wide.matches||$(o.w).classList.contains("open");$(o.i).tabIndex=open?0:-1;$(o.b).setAttribute("aria-expanded",open);$(o.b).setAttribute("aria-label",open&&!wide.matches?t("oClose"):t("oOpen"));});}
 function sToggle(o,open){$(o.w).classList.toggle("open",open);$(o.h).classList.toggle("open",open);setOq();if(open)setTimeout(()=>$(o.i).focus(),60);else{$(o.i).value="";o.r();}}
