@@ -500,6 +500,18 @@
     background: rgba(var(--a1-rgb), .14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234ADE80' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-7'/%3E%3C/svg%3E") center/12px no-repeat; }
 
 
+  /* Three-service layout */
+  .svc-three { align-items: stretch; }
+  .svc-three .svc { display: flex; flex-direction: column; }
+  .svc-num { font: 500 .8rem var(--mono); color: var(--cyan); letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 6px; }
+  .svc-three .svc .link-arrow { margin-top: auto; padding-top: 20px; }
+  .tiers { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+  .tiers li { border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; background: rgba(5,7,26,.35); }
+  .tiers b { display: block; font-size: .95rem; margin-bottom: 2px; }
+  .tiers span { display: block; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .svc-note { font-size: .9rem; border-left: 2px solid var(--cyan); padding-left: 12px; margin: 0 0 4px !important; }
+  @media (min-width: 760px) and (max-width: 1039px) { .svc-three .svc:last-child { grid-column: 1 / -1; } }
+
   /* Services carousel */
   .carousel { position: relative; }
   .car-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -18px 0 22px; }
@@ -996,73 +1008,49 @@
   <section class="sec" id="services">
     <div class="wrap">
       <p class="eyebrow">Services</p>
-      <h2>What I can build for you</h2>
-      <p class="sec-intro">From a single webhook or automated workflow to a full two-way sync between your store, CRM and ERP.</p>
-      <div class="carousel" id="svc-carousel" aria-roledescription="carousel" aria-label="Services">
-      <div class="car-head">
-        <div class="car-dots" id="svc-dots" role="tablist" aria-label="Choose a service"></div>
-        <p class="car-count" id="svc-count" aria-live="polite"></p>
-      </div>
-      <div class="car-stage">
-        <div class="car-btns">
-          <button type="button" class="car-btn side prev" id="svc-prev" aria-label="Previous service"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4"/><path d="m9 5-5 5 5 5"/></svg></button>
-          <button type="button" class="car-btn side next" id="svc-next" aria-label="Next service"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></button>
-        </div>
-      <div class="services-grid car-track" id="svc-track" tabindex="0">
+      <h2>Three ways I can help</h2>
+      <p class="sec-intro">From a first website to systems that run on their own. Each service can start small and grow with your business.</p>
+      <div class="services-grid svc-three">
         <article class="svc card-x">
-          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-          <h3>Connect the tools you already use</h3>
-          <p>Keep your store, CRM and ERP in step, so nobody copies data between systems by hand.</p>
-          <ul class="checks-list">
-            <li>Shopify and WooCommerce to HubSpot, Dynamics 365 or Business Central</li>
-            <li>One-way or two-way sync of orders, customers, products and stock</li>
-            <li>Duplicate protection and clear logs when something goes wrong</li>
+          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 9h18"/><path d="M8 21h8"/><path d="M12 18v3"/></svg></span>
+          <p class="svc-num">Service 1</p>
+          <h3>Custom websites</h3>
+          <p>From a simple business site to a premium, enterprise-level web platform. Built mobile-first, fast, and connected to your CRM.</p>
+          <ul class="tiers" aria-label="Website levels">
+            <li><b>Basic</b><span>Landing pages and small business sites that load quickly and bring in enquiries.</span></li>
+            <li><b>Professional</b><span>Multi-page sites with a CMS, blog, SEO groundwork and lead forms that go straight into your CRM.</span></li>
+            <li><b>Premium &amp; enterprise</b><span>Custom design systems, logins and dashboards, multiple languages, performance and security work, and links to your internal systems.</span></li>
           </ul>
+          <a class="link-arrow" href="#contact">Discuss a website <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
         </article>
         <article class="svc card-x">
-          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 10-2 2 2 2"/><path d="m16 10 2 2-2 2"/><path d="m13 9-2 6"/></svg></span>
-          <h3>Backend APIs &amp; automation</h3>
-          <p>Secure, documented back ends that handle heavy workloads without slowing down.</p>
-          <ul class="checks-list">
-            <li>REST &amp; GraphQL APIs with auth, validation, rate limits</li>
-            <li>Webhooks and background jobs</li>
-            <li>Swagger docs and Docker deployment</li>
+          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5"/><path d="M12 12v9"/></svg></span>
+          <p class="svc-num">Service 2</p>
+          <h3>Custom apps &amp; plugins, with integration</h3>
+          <p>An application built for your platform and connected to the other systems you run, so data moves without anyone copying it by hand.</p>
+          <ul class="tiers" aria-label="Platforms">
+            <li><b>Shopify app</b><span>Admin apps with Polaris and App Bridge, webhooks, billing and the App Store review requirements.</span></li>
+            <li><b>WooCommerce plugin</b><span>Plugins that follow WordPress standards, with settings screens, hooks and REST API support.</span></li>
+            <li><b>HubSpot Marketplace app</b><span>OAuth-based apps with CRM cards, workflow actions and a listing prepared for marketplace review.</span></li>
           </ul>
+          <p class="svc-note">Integration included: HubSpot, Dynamics 365, Business Central, your own APIs, with retries, duplicate protection and clear logs.</p>
+          <a class="link-arrow" href="#contact">Discuss an app or plugin <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
         </article>
         <article class="svc card-x">
-          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><path d="M9 6h6"/><path d="M18 9v6"/></svg></span>
-          <h3>Custom workflows &amp; automations</h3>
-          <p>Automate the repetitive steps between your apps, with triggers, rules and alerts built around how your team works.</p>
+          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/><path d="m13.5 12.5 2.5 2.5 2.5-2.5"/></svg></span>
+          <p class="svc-num">Service 3</p>
+          <h3>Automation &amp; workflows</h3>
+          <p>Automate the repetitive steps between your apps, with triggers, rules and alerts built around how your team already works.</p>
           <ul class="checks-list">
             <li>Event and schedule-based workflows across your tools</li>
             <li>Approval steps, notifications and reports</li>
-            <li>Error handling, retries and run history</li>
+            <li>Two-way syncs between your store, CRM and ERP</li>
+            <li>Webhooks, background jobs and secure APIs where a workflow needs them</li>
+            <li>Error handling, retries and run history, so failures fix themselves or tell you</li>
           </ul>
-        </article>
-        <article class="svc card-x">
-          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></svg></span>
-          <h3>Store &amp; marketplace sync</h3>
-          <p>Publish products to other channels and keep stock accurate everywhere.</p>
-          <ul class="checks-list">
-            <li>Product, price and inventory updates</li>
-            <li>Bulk processing for large catalogs</li>
-            <li>Real-time order and stock webhooks</li>
-          </ul>
-        </article>
-        <article class="svc card-x">
-          <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span>
-          <h3>Business websites &amp; Shopify apps</h3>
-          <p>Fast, clean websites and custom Shopify apps that connect to the systems you already run.</p>
-          <ul class="checks-list">
-            <li>Lead forms that go straight into your CRM</li>
-            <li>Mobile-first layouts and quick load times</li>
-            <li>Custom Shopify apps with Polaris and App Bridge</li>
-          </ul>
+          <a class="link-arrow" href="#contact">Discuss automation <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
         </article>
       </div>
-      </div>
-      </div>
-      <div class="car-progress" aria-hidden="true"><i id="svc-prog"></i></div>
     </div>
   </section>
 
