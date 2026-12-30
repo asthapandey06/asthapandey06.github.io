@@ -125,6 +125,20 @@ body.own #owner{display:block}
 .add input,.add select{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink)}
 .add .ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}
 .add .ck input{min-height:0;width:22px;height:22px}
+.ohead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ohead h2{margin:0!important;flex:0 1 auto;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:max-width .4s cubic-bezier(.4,0,.2,1),opacity .25s}
+.osearch{position:relative;margin-left:auto;flex:0 0 auto;width:46px;height:46px;border-radius:999px;background:var(--gbg);border:1.5px solid transparent;overflow:hidden;transition:width .45s cubic-bezier(.34,1.45,.55,1),background .3s,border-color .3s}
+.osearch input{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0 50px 0 16px;font-size:16px;color:var(--ink);opacity:0;transition:opacity .2s .1s;outline:none}
+.osearch button{position:absolute;right:3px;top:3px;width:38px;height:38px;border:0;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;transition:transform .35s cubic-bezier(.34,1.6,.55,1)}
+.osearch button svg{width:19px;height:19px}
+.osearch.open{width:100%;background:var(--bg);border-color:var(--g)}
+.osearch.open input{opacity:1}
+.osearch.open button{transform:rotate(90deg)}
+.ohead.open h2{max-width:0;opacity:0}
+@media(max-width:860px){.osearch:not(.open) input{pointer-events:none}}
+@media(min-width:861px){.osearch,.osearch.open{width:300px;background:var(--bg);border-color:var(--line)}.osearch input{opacity:1}.osearch button,.osearch.open button{transform:none}.ohead.open h2{max-width:70%;opacity:1}.osearch:focus-within{border-color:var(--g)}}
+@media(prefers-reduced-motion:reduce){.osearch,.osearch *,.ohead h2{transition:none!important}}
+.oempty{color:var(--soft);text-align:center;padding:16px}
 .savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 16px;margin-bottom:10px;border-top:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9;display:none;max-width:90vw;text-align:center}
 @media print{
@@ -277,7 +291,13 @@ body.own #owner{display:block}
    </form>
   </section>
   <section class="card">
-   <h2 data-t="ownListH"></h2>
+   <div class="ohead" id="ohead">
+    <h2 data-t="ownListH"></h2>
+    <div class="osearch" id="osearch">
+     <input id="oq" type="search" autocomplete="off" tabindex="-1">
+     <button type="button" id="oqBtn" aria-expanded="false" aria-controls="oq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    </div>
+   </div>
    <div id="olist"></div>
   </section>
   <div class="acts savebar">
@@ -314,7 +334,7 @@ rxNote:"Rx वाली दवाएँ सिर्फ़ डॉक्टर �
 waMsg:"नमस्ते, क्या आपके यहाँ यह दवा मिलेगी: ",waGeneral:"नमस्ते, मुझे एक दवा के बारे में पूछना है।",
 qrH:"Counter के लिए QR card",qrScan:"Scan करें: licence, pharmacist और इस हफ़्ते का stock",qrP:"यह card सिर्फ़ मालिक के screen पर है। इसे print करके counter पर लगाएँ; customer phone से scan करेगा तो दुकान का page खुलेगा।",printBtn:"Card print करें",copyBtn:"Page link copy करें",copied:"Link copy हो गया",
 ruleH:"यह page क्यों?",ruleP1:"News reports के अनुसार, UP FSDA ने retail medical stores से कहा है कि वे दुकान का licence, pharmacist की जानकारी और हर हफ़्ते का stock एक website पर दिखाएँ और counter पर उसका QR लगाएँ।",ruleP2:"यह demo दिखाता है कि ऐसा page कैसा दिख सकता है। यह कोई सरकारी या official page नहीं है, और असली नियम अपने drug inspector या FSDA office से confirm करें।",
-ownH:"मालिक का screen (demo)",ownP:"यहाँ से हर हफ़्ते stock बदलें। Demo में बदलाव सिर्फ़ आपके इसी browser में save होते हैं; असली website में login होगा।",ownBack:"Customer page देखें",ownListH:"Stock बदलें",ownAddH:"नई दवा जोड़ें",fName:"दवा का नाम और strength",fForm:"किस रूप में",fCat:"Category",fSt:"Stock",fRx:"डॉक्टर की पर्ची ज़रूरी (Rx)",fAdd:"List में जोड़ें",saveBtn:"Stock save करें, आज की तारीख़ के साथ",resetBtn:"Demo data वापस लाएँ",saved:"Stock save हो गया, customer page पर आज की तारीख़ दिख रही है",added:"दवा list में जुड़ गई",resetDone:"Demo data वापस आ गया",delAsk:"हटाएँ",
+ownH:"मालिक का screen (demo)",ownP:"यहाँ से हर हफ़्ते stock बदलें। Demo में बदलाव सिर्फ़ आपके इसी browser में save होते हैं; असली website में login होगा।",ownBack:"Customer page देखें",ownListH:"Stock बदलें",ownAddH:"नई दवा जोड़ें",fName:"दवा का नाम और strength",fForm:"किस रूप में",fCat:"Category",fSt:"Stock",fRx:"डॉक्टर की पर्ची ज़रूरी (Rx)",fAdd:"List में जोड़ें",saveBtn:"Stock save करें, आज की तारीख़ के साथ",resetBtn:"Demo data वापस लाएँ",saved:"Stock save हो गया, customer page पर आज की तारीख़ दिख रही है",added:"दवा list में जुड़ गई",resetDone:"Demo data वापस आ गया",delAsk:"हटाएँ",oSearch:"दवा खोजें",oNone:"इस नाम की कोई दवा list में नहीं है",oOpen:"दवा खोजें",oClose:"खोज बंद करें",
 footP:"यह एक demo website है। दुकान का नाम, licence नंबर, pharmacist और stock सब काल्पनिक हैं।",footBy:"Demo बनाया:",photoTxt:"फ़ोटो",qrSign:"Scan करें"},
 hl:{ribbon:"Ye ek demo website hai. Dukaan, licence number aur pharmacist ki saari jaankari sample hai.",store:"Navjeevan Medical Store",kind:"Retail chemist · Hazratganj, Lucknow",heroP:"Dawa hai ya nahi, yahin dekh lein. Har hafte stock ki list update hoti hai, aur dukaan ka licence aur pharmacist ki jaankari bhi yahin hai.",waBtn:"WhatsApp par poochhein",stockBtn:"Dawa khojein",mapBtn:"Raasta dekhein",
 navStock:"Hafte ka stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Samay aur pata",navQr:"Counter QR",navOwner:"Owner login (demo)",
@@ -330,7 +350,7 @@ rxNote:"Rx wali dawaiyan sirf doctor ki parchi par milengi. Stock roz badalta ha
 waMsg:"Namaste, kya aapke yahan ye dawa milegi: ",waGeneral:"Namaste, mujhe ek dawa ke baare mein poochhna hai.",
 qrH:"Counter ke liye QR card",qrScan:"Scan karein: licence, pharmacist aur is hafte ka stock",qrP:"Ye card sirf owner ke screen par hai. Ise print karke counter par lagayein; customer phone se scan karega to dukaan ka page khulega.",printBtn:"Card print karein",copyBtn:"Page link copy karein",copied:"Link copy ho gaya",
 ruleH:"Ye page kyon?",ruleP1:"News reports ke anusaar, UP FSDA ne retail medical stores se kaha hai ki woh dukaan ka licence, pharmacist ki jaankari aur har hafte ka stock ek website par dikhayein aur counter par uska QR lagayein.",ruleP2:"Ye demo dikhata hai ki aisa page kaisa dikh sakta hai. Ye koi sarkari ya official page nahi hai, aur asli niyam apne drug inspector ya FSDA office se confirm karein.",
-ownH:"Owner ka screen (demo)",ownP:"Yahan se har hafte stock badlein. Demo mein badlav sirf aapke isi browser mein save hote hain; asli website mein login hoga.",ownBack:"Customer page dekhein",ownListH:"Stock badlein",ownAddH:"Nayi dawa jodein",fName:"Dawa ka naam aur strength",fForm:"Kis roop mein",fCat:"Category",fSt:"Stock",fRx:"Doctor ki parchi zaroori (Rx)",fAdd:"List mein jodein",saveBtn:"Stock save karein, aaj ki date ke saath",resetBtn:"Demo data wapas layein",saved:"Stock save ho gaya, customer page par aaj ki date dikh rahi hai",added:"Dawa list mein jud gayi",resetDone:"Demo data wapas aa gaya",delAsk:"Hatayein",
+ownH:"Owner ka screen (demo)",ownP:"Yahan se har hafte stock badlein. Demo mein badlav sirf aapke isi browser mein save hote hain; asli website mein login hoga.",ownBack:"Customer page dekhein",ownListH:"Stock badlein",ownAddH:"Nayi dawa jodein",fName:"Dawa ka naam aur strength",fForm:"Kis roop mein",fCat:"Category",fSt:"Stock",fRx:"Doctor ki parchi zaroori (Rx)",fAdd:"List mein jodein",saveBtn:"Stock save karein, aaj ki date ke saath",resetBtn:"Demo data wapas layein",saved:"Stock save ho gaya, customer page par aaj ki date dikh rahi hai",added:"Dawa list mein jud gayi",resetDone:"Demo data wapas aa gaya",delAsk:"Hatayein",oSearch:"Dawa khojein",oNone:"Is naam ki koi dawa list mein nahi hai",oOpen:"Dawa khojein",oClose:"Khoj band karein",
 footP:"Ye ek demo website hai. Dukaan ka naam, licence number, pharmacist aur stock sab kaalpanik hain.",footBy:"Demo banaya:",photoTxt:"Photo",qrSign:"Scan karein"},
 en:{ribbon:"This is a demo website. The store, licence number and pharmacist details are all samples.",store:"Navjeevan Medical Store",kind:"Retail chemist · Hazratganj, Lucknow",heroP:"Check whether a medicine is in stock before you come. The stock list is updated every week, and the store licence and pharmacist details are right here.",waBtn:"Ask on WhatsApp",stockBtn:"Find a medicine",mapBtn:"Get directions",
 navStock:"Weekly stock",navLic:"Licence",navPh:"Pharmacist",navHrs:"Hours and address",navQr:"Counter QR",navOwner:"Owner login (demo)",
@@ -346,7 +366,7 @@ rxNote:"Rx medicines are sold only on a doctor's prescription. Stock changes dai
 waMsg:"Hello, do you have this medicine: ",waGeneral:"Hello, I have a question about a medicine.",
 qrH:"QR card for the counter",qrScan:"Scan for licence, pharmacist and this week's stock",qrP:"This card is only on the owner screen. Print it and put it on the counter; when a customer scans it, the store page opens.",printBtn:"Print the card",copyBtn:"Copy page link",copied:"Link copied",
 ruleH:"Why this page?",ruleP1:"According to news reports, UP FSDA has asked retail medical stores to show their drug licence, pharmacist details and weekly stock on a website, with its QR at the counter.",ruleP2:"This demo shows what such a page can look like. It is not a government or official page; confirm the actual rules with your drug inspector or FSDA office.",
-ownH:"Owner screen (demo)",ownP:"Change the stock here every week. In this demo, changes are saved only in this browser; the real website will have a login.",ownBack:"See customer page",ownListH:"Change stock",ownAddH:"Add a medicine",fName:"Medicine name and strength",fForm:"Form",fCat:"Category",fSt:"Stock",fRx:"Needs prescription (Rx)",fAdd:"Add to list",saveBtn:"Save stock with today's date",resetBtn:"Bring back demo data",saved:"Stock saved, the customer page now shows today's date",added:"Medicine added to the list",resetDone:"Demo data is back",delAsk:"Remove",
+ownH:"Owner screen (demo)",ownP:"Change the stock here every week. In this demo, changes are saved only in this browser; the real website will have a login.",ownBack:"See customer page",ownListH:"Change stock",ownAddH:"Add a medicine",fName:"Medicine name and strength",fForm:"Form",fCat:"Category",fSt:"Stock",fRx:"Needs prescription (Rx)",fAdd:"Add to list",saveBtn:"Save stock with today's date",resetBtn:"Bring back demo data",saved:"Stock saved, the customer page now shows today's date",added:"Medicine added to the list",resetDone:"Demo data is back",delAsk:"Remove",oSearch:"Search medicines",oNone:"No medicine with this name in the list",oOpen:"Search medicines",oClose:"Close search",
 footP:"This is a demo website. The store name, licence number, pharmacist and stock are all fictional.",footBy:"Demo by",photoTxt:"Photo",qrSign:"Scan me"}
 };
 const SEED=[
@@ -388,14 +408,14 @@ function renderList(){const q=$("q").value.trim().toLowerCase();
  :`<div class="empty">${esc(t("none"))}${q?`<br><a class="ask" style="text-decoration:underline" href="${waLink(t("waMsg")+$("q").value.trim())}" target="_blank" rel="noopener">${esc(t("askOne"))}</a>`:""}</div>`;
  $("updDate").textContent=fmtDate(data.upd||lastMonday());}
 const opt=(obj,sel)=>Object.keys(obj).filter(k=>k!=="all").map(k=>`<option value="${k}"${k===sel?" selected":""}>${esc(obj[k])}</option>`).join("");
-function renderOwner(){$("olist").innerHTML=data.items.map(x=>`<div class="orow"><div><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}<small style="display:block;color:var(--soft);font-size:13.5px">${esc(t("forms")[x.f]||x.f)}</small></div><select data-id="${x.id}" aria-label="${esc(x.n)}">${opt(t("st"),x.s)}</select><button class="del" type="button" data-del="${x.id}" aria-label="${esc(t("delAsk"))} ${esc(x.n)}" title="${esc(t("delAsk"))}">×</button></div>`).join("");
+function renderOwner(){const oq=$("oq").value.trim().toLowerCase(),oi=data.items.filter(x=>!oq||x.n.toLowerCase().includes(oq));$("olist").innerHTML=oi.length?oi.map(x=>`<div class="orow"><div><b>${esc(x.n)}</b>${x.rx?'<span class="rx">Rx</span>':""}<small style="display:block;color:var(--soft);font-size:13.5px">${esc(t("forms")[x.f]||x.f)}</small></div><select data-id="${x.id}" aria-label="${esc(x.n)}">${opt(t("st"),x.s)}</select><button class="del" type="button" data-del="${x.id}" aria-label="${esc(t("delAsk"))} ${esc(x.n)}" title="${esc(t("delAsk"))}">×</button></div>`).join(""):`<div class="oempty">${esc(t("oNone"))}</div>`;
  const keep=id=>$(id).value;const f=keep("fForm"),c=keep("fCat"),s=keep("fSt");
  $("fForm").innerHTML=opt(t("forms"),f||"tab");$("fCat").innerHTML=opt(t("cats"),c||"fever");$("fSt").innerHTML=opt(t("st"),s||"in");}
 function drawQR(){const url=location.origin+location.pathname;try{const q=qrcode(0,"M");q.addData(url);q.make();$("qrImg").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});}catch(e){$("qrImg").textContent=url;}}
 function applyLang(){document.documentElement.lang=lang==="en"?"en":"hi";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
- $("q").placeholder=t("search");$("signTxt").textContent=t("store");$("qrSign").textContent=t("qrSign");$("photoTxt").textContent=t("photoTxt");
+ $("q").placeholder=t("search");$("oq").placeholder=t("oSearch");$("oq").setAttribute("aria-label",t("oSearch"));setOq();$("signTxt").textContent=t("store");$("qrSign").textContent=t("qrSign");$("photoTxt").textContent=t("photoTxt");
  $("waMain").href=waLink(t("waGeneral"));document.title=t("store")+" (demo)";
  renderStatus();renderChips();renderList();renderOwner();}
 function route(){const own=location.hash==="#owner-view";document.body.classList.toggle("own",own);if(own)scrollTo(0,0);}
@@ -410,6 +430,14 @@ $("addForm").addEventListener("submit",e=>{e.preventDefault();const n=$("fName")
 $("saveBtn").addEventListener("click",()=>{data.upd=Date.now();store();renderList();toast(t("saved"));});
 $("resetBtn").addEventListener("click",()=>{data={items:SEED.map(x=>({...x})),upd:null};store();renderOwner();renderList();toast(t("resetDone"));});
 $("backPublic").addEventListener("click",e=>{e.preventDefault();history.pushState("",document.title,location.pathname);route();});
+const wide=matchMedia("(min-width:861px)");
+function setOq(){const open=wide.matches||$("osearch").classList.contains("open");$("oq").tabIndex=open?0:-1;$("oqBtn").setAttribute("aria-expanded",open);$("oqBtn").setAttribute("aria-label",open&&!wide.matches?t("oClose"):t("oOpen"));}
+function oqToggle(open){$("osearch").classList.toggle("open",open);$("ohead").classList.toggle("open",open);setOq();if(open)setTimeout(()=>$("oq").focus(),60);else{$("oq").value="";renderOwner();}}
+$("oqBtn").addEventListener("click",()=>{if(wide.matches){$("oq").focus();return;}oqToggle(!$("osearch").classList.contains("open"));});
+$("oq").addEventListener("input",renderOwner);
+$("oq").addEventListener("keydown",e=>{if(e.key==="Escape"&&!wide.matches)oqToggle(false);});
+$("oq").addEventListener("blur",()=>{if(!wide.matches&&!$("oq").value.trim())setTimeout(()=>{if(document.activeElement!==$("oqBtn")&&document.activeElement!==$("oq"))oqToggle(false);},150);});
+wide.addEventListener("change",setOq);
 addEventListener("hashchange",route);
 applyLang();drawQR();route();setInterval(renderStatus,60000);
 }
