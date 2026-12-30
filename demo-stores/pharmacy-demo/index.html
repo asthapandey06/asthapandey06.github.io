@@ -125,6 +125,7 @@ body.own #owner{display:block}
 .add input,.add select{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink)}
 .add .ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}
 .add .ck input{min-height:0;width:22px;height:22px}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 16px;margin-bottom:10px;border-top:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9;display:none;max-width:90vw;text-align:center}
 @media print{
  body *{visibility:hidden}
@@ -264,11 +265,7 @@ body.own #owner{display:block}
    <div><h1 data-t="ownH"></h1><p style="margin:4px 0 0;color:var(--soft)" data-t="ownP"></p></div>
    <a class="btn ol" href="#top" id="backPublic" data-t="ownBack"></a>
   </div>
-  <section class="card">
-   <h2 data-t="ownListH"></h2>
-   <div id="olist"></div>
-  </section>
-  <section class="card" style="margin-top:16px">
+  <section class="card" style="margin-bottom:16px">
    <h2 data-t="ownAddH"></h2>
    <form class="add" id="addForm">
     <label><span data-t="fName"></span><input id="fName" required placeholder="Paracetamol 500 mg"></label>
@@ -279,7 +276,11 @@ body.own #owner{display:block}
     <button class="btn ol" type="submit" data-t="fAdd"></button>
    </form>
   </section>
-  <div class="acts" style="margin:16px 0 30px">
+  <section class="card">
+   <h2 data-t="ownListH"></h2>
+   <div id="olist"></div>
+  </section>
+  <div class="acts savebar">
    <button class="btn pr" id="saveBtn" data-t="saveBtn"></button>
    <button class="btn ol" id="resetBtn" data-t="resetBtn"></button>
   </div>
