@@ -788,6 +788,12 @@
   .oc-md__desc a { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--a1); font-weight: 600; text-decoration: underline; }
   .oc-md__close { all: unset; cursor: pointer; position: absolute; top: 24px; right: 24px; color: var(--text); display: flex; background: rgba(var(--void-rgb), .7); border-radius: 50%; padding: 4px; }
   .oc-md__close:focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; border-radius: 50%; }
+  .oc-md__trigger { height: 100%; }
+  .oc-md__trigger--text .oc-md__row { flex-grow: 0; align-items: flex-start; padding: 20px 20px 0; }
+  .oc-md__peek { display: block; padding: 10px 20px 20px; color: var(--muted); text-align: left; }
+  .oc-md__content--noimg .oc-md__body { padding: 28px 24px 24px; }
+  .oc-md__content--noimg .oc-md__body > [data-md="title"] { padding-right: 40px; }
+  .oc-md__desc .checks-list { margin-top: 14px; }
   body.oc-md-lock { overflow: hidden; }
 </style>
 </head>
@@ -1120,52 +1126,92 @@
     <div class="wrap">
       <p class="eyebrow">Selected work</p>
       <h2>Projects</h2>
-      <p class="sec-intro">Original builds on developer accounts and test stores, plus two website demos you can open and try. The integration projects come with automated tests.</p>
+      <p class="sec-intro">Original builds on developer accounts and test stores, plus two website demos you can open and try. Tap any card to read more. The integration projects come with automated tests.</p>
       <div class="proj-grid">
-        <article class="proj card-x feature">
-          <div class="proj-visual" aria-hidden="true">
-            <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>worker.log</span></div>
-<pre><span class="c">[webhook]</span> orders/create  <span class="ok">HMAC ✓</span>
-<span class="c">[queue]</span>   job 7f3c queued  <span class="mut">attempt 1/5</span>
-<span class="c">[hubspot]</span> 429 rate limited  <span class="warn">retry in 2s</span>
-<span class="c">[hubspot]</span> contact upserted <span class="ok">#118230451</span>
-<span class="c">[hubspot]</span> deal created     <span class="ok">#40211877</span>
-<span class="ok">✓ synced in 3.1s</span></pre></div>
+        <div class="oc-md" data-morphing-dialog data-bounce="0.05" data-duration="0.25">
+          <button class="oc-md__trigger" id="md-open-3" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Shopify → HubSpot order sync">
+            <img data-md="image" src="assets/demo-shopify-hubspot.webp" alt="Worker log of a Shopify order syncing to HubSpot" loading="lazy">
+            <span class="oc-md__row"><span><span data-md="title" style="display:block">Shopify → HubSpot order sync</span><span data-md="subtitle" style="display:block">Integration project</span></span>
+              <span class="oc-md__plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></span>
+            
+          </button>
+          <div class="oc-md__content" role="dialog" aria-modal="true" aria-label="Shopify → HubSpot order sync" hidden>
+            <img data-md="image" src="assets/demo-shopify-hubspot.webp" alt="Worker log of a Shopify order syncing to HubSpot">
+            <div class="oc-md__body">
+              <div data-md="title">Shopify → HubSpot order sync</div>
+              <div data-md="subtitle">Integration project</div>
+              <div class="oc-md__desc">
+                <p>Every new Shopify order becomes a HubSpot contact and a closed-won deal, automatically. Store owners stop copying order data into their CRM by hand.</p>
+                <ul class="checks-list"><li>Verifies every webhook signature, so only Shopify can trigger a sync</li><li>Acknowledges instantly and does the work in a queue</li><li>Never creates duplicates; retries temporary errors with backoff</li></ul>
+                <ul class="tags" aria-label="Technologies used"><li>Node.js</li><li>TypeScript</li><li>BullMQ</li><li>Redis</li><li>Docker</li><li>HubSpot API</li></ul>
+                <a href="https://github.com/asthapandey06/shopify-hubspot-sync" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+              </div>
+            </div>
           </div>
-          <div class="proj-body">
-            <p class="kicker">Integration · Featured</p>
-            <h3>Shopify → HubSpot order sync</h3>
-            <p>Every new Shopify order becomes a HubSpot contact and a closed-won deal, automatically. Store owners stop copying order data into their CRM by hand.</p>
-            <ul class="checks-list">
-              <li>Verifies every webhook signature, so only Shopify can trigger a sync</li>
-              <li>Acknowledges instantly and does the work in a queue</li>
-              <li>Never creates duplicates; retries temporary errors with backoff</li>
-            </ul>
-            <ul class="tags" aria-label="Technologies used"><li>Node.js</li><li>TypeScript</li><li>BullMQ</li><li>Redis</li><li>Docker</li><li>HubSpot API</li></ul>
-            <a class="btn" href="https://github.com/asthapandey06/shopify-hubspot-sync" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg> View code</a>
+        </div>
+        <div class="oc-md" data-morphing-dialog data-bounce="0.05" data-duration="0.25">
+          <button class="oc-md__trigger oc-md__trigger--text" id="md-open-4" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Sale Ahead">
+            
+            <span class="oc-md__row"><span><span data-md="title" style="display:block">Sale Ahead</span><span data-md="subtitle" style="display:block">Shopify app</span></span>
+              <span class="oc-md__plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></span>
+            <span class="oc-md__peek">Schedule sales on products or collections. Prices drop at the start time and every price is restored exactly when the sale ends.</span>
+          </button>
+          <div class="oc-md__content oc-md__content--noimg" role="dialog" aria-modal="true" aria-label="Sale Ahead" hidden>
+            
+            <div class="oc-md__body">
+              <div data-md="title">Sale Ahead</div>
+              <div data-md="subtitle">Shopify app</div>
+              <div class="oc-md__desc">
+                <p>Schedule sales on products or collections. Prices drop at the start time and every price is restored exactly when the sale ends.</p>
+                
+                <ul class="tags" aria-label="Technologies used"><li>React Router</li><li>Prisma</li><li>Polaris</li><li>App Bridge</li><li>TypeScript</li></ul>
+                <a href="https://github.com/asthapandey06/shopify-sale-scheduler" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+              </div>
+            </div>
           </div>
-        </article>
-        <article class="proj card-x">
-          <p class="kicker">Shopify app</p>
-          <h3>Sale Ahead</h3>
-          <p>Schedule sales on products or collections. Prices drop at the start time and every price is restored exactly when the sale ends.</p>
-          <ul class="tags" aria-label="Technologies used"><li>React Router</li><li>Prisma</li><li>Polaris</li><li>App Bridge</li><li>TypeScript</li></ul>
-          <a class="link-arrow" href="https://github.com/asthapandey06/shopify-sale-scheduler" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
-        </article>
-        <article class="proj card-x">
-          <p class="kicker">Toolkit</p>
-          <h3>Integration starter kit</h3>
-          <p>OAuth login, encrypted tokens, safe refreshes, retries and rate limits, done properly once. Ten parallel requests cause exactly one token refresh.</p>
-          <ul class="tags" aria-label="Technologies used"><li>Node.js</li><li>TypeScript</li><li>OAuth 2.0</li><li>Redis</li><li>AES-256-GCM</li></ul>
-          <a class="link-arrow" href="https://github.com/asthapandey06/integration-starter-kit" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
-        </article>
-        <article class="proj card-x">
-          <p class="kicker">Data pipeline</p>
-          <h3>Catalog sync for WooCommerce</h3>
-          <p>Upload a product CSV and watch it sync live. Bad rows are reported by line number, and re-running a file never creates duplicates.</p>
-          <ul class="tags" aria-label="Technologies used"><li>Node.js</li><li>TypeScript</li><li>BullMQ</li><li>Redis</li><li>WooCommerce API</li></ul>
-          <a class="link-arrow" href="https://github.com/asthapandey06/catalog-sync" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
-        </article>
+        </div>
+        <div class="oc-md" data-morphing-dialog data-bounce="0.05" data-duration="0.25">
+          <button class="oc-md__trigger oc-md__trigger--text" id="md-open-5" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Integration starter kit">
+            
+            <span class="oc-md__row"><span><span data-md="title" style="display:block">Integration starter kit</span><span data-md="subtitle" style="display:block">Toolkit</span></span>
+              <span class="oc-md__plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></span>
+            <span class="oc-md__peek">OAuth login, encrypted tokens, safe refreshes, retries and rate limits, done properly once.</span>
+          </button>
+          <div class="oc-md__content oc-md__content--noimg" role="dialog" aria-modal="true" aria-label="Integration starter kit" hidden>
+            
+            <div class="oc-md__body">
+              <div data-md="title">Integration starter kit</div>
+              <div data-md="subtitle">Toolkit</div>
+              <div class="oc-md__desc">
+                <p>OAuth login, encrypted tokens, safe refreshes, retries and rate limits, done properly once. Ten parallel requests cause exactly one token refresh.</p>
+                
+                <ul class="tags" aria-label="Technologies used"><li>Node.js</li><li>TypeScript</li><li>OAuth 2.0</li><li>Redis</li><li>AES-256-GCM</li></ul>
+                <a href="https://github.com/asthapandey06/integration-starter-kit" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="oc-md" data-morphing-dialog data-bounce="0.05" data-duration="0.25">
+          <button class="oc-md__trigger oc-md__trigger--text" id="md-open-6" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Catalog sync for WooCommerce">
+            
+            <span class="oc-md__row"><span><span data-md="title" style="display:block">Catalog sync for WooCommerce</span><span data-md="subtitle" style="display:block">Data pipeline</span></span>
+              <span class="oc-md__plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></span>
+            <span class="oc-md__peek">Upload a product CSV and watch it sync live. Bad rows are reported by line number, and re-running a file never creates duplicates.</span>
+          </button>
+          <div class="oc-md__content oc-md__content--noimg" role="dialog" aria-modal="true" aria-label="Catalog sync for WooCommerce" hidden>
+            
+            <div class="oc-md__body">
+              <div data-md="title">Catalog sync for WooCommerce</div>
+              <div data-md="subtitle">Data pipeline</div>
+              <div class="oc-md__desc">
+                <p>Upload a product CSV and watch it sync live. Bad rows are reported by line number, and re-running a file never creates duplicates.</p>
+                
+                <ul class="tags" aria-label="Technologies used"><li>Node.js</li><li>TypeScript</li><li>BullMQ</li><li>Redis</li><li>WooCommerce API</li></ul>
+                <a href="https://github.com/asthapandey06/catalog-sync" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="oc-md" data-morphing-dialog data-bounce="0.05" data-duration="0.25">
           <button class="oc-md__trigger" id="md-open-1" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Oravi Home">
             <img data-md="image" src="assets/demo-oravi.webp" alt="Oravi Home demo store, home page with a 3D velvet sofa" loading="lazy">
