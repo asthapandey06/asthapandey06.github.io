@@ -851,191 +851,6 @@
     </div>
   </div>
 
-  <section class="sec" id="results">
-    <div class="wrap">
-      <p class="eyebrow">Results</p>
-      <h2>What I've built and kept running</h2>
-      <p class="sec-intro">Integrations that run unattended are what I'm good at. These come from systems I built and maintained, described without client details.</p>
-      <div class="results bento">
-        <div class="result card-x wide"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b class="big">Slow dashboards, made fast</b><span>Caching work that turned a heavy dashboard API from a long wait into a quick response</span></div>
-        <div class="result card-x"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>Connectors I built myself</b><span>Business Central and HubSpot connectors on MWB Connect, a no-code workflow platform: the API calls, logging and checks, built and kept running</span></div>
-        <div class="result card-x"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><b>Failures that fix themselves</b><span>Failed workflows retry with backoff, then alert the owner</span></div>
-        <div class="result card-x"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><b>Problems spotted early</b><span>Monitoring that flags unusual drops or spikes in sync volume</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="live" hidden>
-    <div class="wrap">
-      <p class="eyebrow">Live demo</p>
-      <h2>Real integration, running now <span class="badge-live">Live</span></h2>
-      <p class="sec-intro">This isn't an animation. The button creates a real order in my Shopify development store. Shopify sends a signed webhook to my server, the job goes into a Redis queue, and a worker creates a real contact and deal in HubSpot. You watch every step as it happens. The customer is invented; nothing about you is collected.</p>
-
-      <div class="live">
-        <div class="card">
-          <span class="pill" id="live-pill"><i></i><span>Checking server…</span></span>
-          <label class="opt"><input type="checkbox" id="live-outage"> <span>Simulate a HubSpot outage on the first attempt, so you can watch the automatic retry with backoff</span></label>
-          <button class="btn" id="live-go" type="button" disabled>Place a test order</button>
-          <p class="msg" id="live-msg" role="status"></p>
-          <div class="order" id="live-order"></div>
-          <div class="numbers">
-            <div><b id="live-synced">–</b>orders synced</div>
-            <div><b id="live-retries">–</b>automatic retries</div>
-          </div>
-        </div>
-        <div class="card">
-          <h3>What's happening</h3>
-          <ul class="log" id="live-log" role="log" aria-live="polite" aria-label="Live sync steps"><li><span>Place an order to see the real sync steps here.</span></li></ul>
-          <p class="pill" style="margin-top:12px">Source: <a href="https://github.com/asthapandey06/shopify-hubspot-sync">github.com/asthapandey06/shopify-hubspot-sync</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sync">
-    <div class="wrap">
-      <p class="eyebrow">Interactive demo</p>
-      <h2>Two-way sync, simulated</h2>
-      <p class="sec-intro">Change a customer's tier on either side. The sync engine carries it across, ignores the echo of its own writes, settles conflicts and retries when a system is down. The badge below says what you are talking to: a real engine running on a server, or, if that is offline, a simulation of the same logic in your browser. Try to break it.</p>
-      <p class="engine-badge" id="engine-badge" role="status"><i></i><span>Checking for the live engine…</span></p>
-
-      <div class="sync" id="sync-app">
-        <div class="sys" data-side="store">
-          <header>
-            <div><h3>Online store</h3><span class="brand">Shopify</span></div>
-            <span class="state" id="state-store"><i></i><span>Online</span></span>
-          </header>
-          <ul class="rows" id="rows-store"></ul>
-        </div>
-
-        <div class="link" id="link-l" aria-hidden="true"></div>
-
-        <div class="engine">
-          <header><h3>Sync engine</h3></header>
-          <div class="stats">
-            <div class="stat"><b data-stat="synced">0</b><span>changes synced</span></div>
-            <div class="stat"><b data-stat="echoes">0</b><span>echoes ignored (no loops)</span></div>
-            <div class="stat"><b data-stat="conflicts">0</b><span>conflicts settled</span></div>
-            <div class="stat"><b data-stat="retries">0</b><span>automatic retries</span></div>
-          </div>
-          <div>
-            <p class="mini-h">Waiting to be delivered</p>
-            <ul class="queue" id="sync-queue"></ul>
-          </div>
-        </div>
-
-        <div class="link" id="link-r" aria-hidden="true"></div>
-
-        <div class="sys" data-side="crm">
-          <header>
-            <div><h3>CRM</h3><span class="brand">HubSpot</span></div>
-            <span class="state" id="state-crm"><i></i><span>Online</span></span>
-          </header>
-          <ul class="rows" id="rows-crm"></ul>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button class="btn ghost small" id="btn-conflict" type="button">Force a conflict</button>
-        <button class="btn ghost small" id="btn-outage" type="button" aria-pressed="false">Simulate CRM outage</button>
-        <label>If both sides change:
-          <select id="policy">
-            <option value="newest">newest change wins</option>
-            <option value="store">store always wins</option>
-            <option value="crm">CRM always wins</option>
-          </select>
-        </label>
-        <button class="btn ghost small" id="btn-reset" type="button">Reset</button>
-      </div>
-      <ul class="log" id="sync-log" role="log" aria-live="polite" aria-label="Sync activity log"></ul>
-    </div>
-  </section>
-
-  <section class="sec" id="auth">
-    <div class="wrap">
-      <p class="eyebrow">Security</p>
-      <h2>Secure sign-in, explained</h2>
-      <p class="sec-intro">Two terms get mixed up all the time. OAuth 2.0 is the process that lets one app act for you without ever seeing your password. A JWT is a signed token that proves who you are and what you're allowed to do. I use both in production integrations.</p>
-
-      <div class="vs">
-        <div class="panel">
-          <h3>OAuth 2.0</h3>
-          <p class="kicker">The permission process</p>
-          <dl>
-            <div><dt>Answers</dt><dd>May this app access my data, and which parts?</dd></div>
-            <div><dt>You see it as</dt><dd>“Connect with HubSpot” or “Sign in with Microsoft”</dd></div>
-            <div><dt>The app receives</dt><dd>A short-lived access token and a longer-lived refresh token</dd></div>
-          </dl>
-        </div>
-        <div class="panel">
-          <h3>JWT</h3>
-          <p class="kicker">A signed token</p>
-          <dl>
-            <div><dt>Answers</dt><dd>Is this token genuine, and what does it say about the caller?</dd></div>
-            <div><dt>You see it as</dt><dd>Three dotted parts: header.payload.signature</dd></div>
-            <div><dt>The API checks</dt><dd>The signature, the expiry time, and who it was issued for</dd></div>
-          </dl>
-        </div>
-      </div>
-      <p class="fit"><strong>How they fit together:</strong> OAuth 2.0 is how an app gets a token. The token is often a JWT. The API then checks the JWT's signature and expiry on every request.</p>
-
-      <h3 class="sub">OAuth 2.0: connecting an account, step by step</h3>
-      <p>The authorization code flow, the standard way to let an app connect to HubSpot, Microsoft or Shopify. Step through it and watch what is sent and why it is safe.</p>
-      <div class="oauth">
-        <div class="oa panel" aria-label="Sequence diagram of the OAuth 2.0 authorization code flow">
-          <div class="oa-actors">
-            <div><b>You</b><span>your browser</span></div>
-            <div><b>My app</b><span>my server</span></div>
-            <div><b>Auth server</b><span>the login page</span></div>
-            <div><b>API</b><span>the data</span></div>
-          </div>
-          <div class="oa-body" id="oa-body"></div>
-        </div>
-        <div class="oa-detail">
-          <div class="oa-steps" id="oa-steps" role="group" aria-label="Choose a step"></div>
-          <h4 id="oa-title"></h4>
-          <p id="oa-text"></p>
-          <pre class="code" id="oa-code" tabindex="0"></pre>
-          <p class="safe" id="oa-safe"></p>
-          <div class="oa-nav">
-            <button class="btn ghost small" id="oa-prev" type="button">Back</button>
-            <button class="btn small" id="oa-next" type="button">Next step</button>
-            <button class="btn ghost small" id="oa-play" type="button">Play</button>
-          </div>
-        </div>
-      </div>
-      <p class="oa-foot">See it in code: my <a href="https://github.com/asthapandey06/integration-starter-kit" target="_blank" rel="noopener">integration-starter-kit</a> implements this flow, plus encrypted token storage and a lock so only one refresh runs at a time. Not every provider supports PKCE yet. When one doesn't, the state check and the client secret kept on my server protect the flow.</p>
-
-      <h3 class="sub">JWT: why a token can be trusted</h3>
-      <p>This token is signed with a secret key that only the server knows. Try to cheat with it and watch the server reject you. The check is really computed in your browser.</p>
-      <div class="jwt" id="jwt">
-        <div class="panel">
-          <code class="jwt-str" id="jwt-str" aria-label="The JSON Web Token"></code>
-          <div class="jwt-legend">
-            <span><i style="background:var(--a2)"></i>Header: how it's signed</span>
-            <span><i style="background:var(--cyan)"></i>Payload: who and what</span>
-            <span><i style="background:var(--amber)"></i>Signature: the proof</span>
-          </div>
-          <div class="jwt-actions">
-            <button class="btn ghost small" type="button" data-act="tamper">Tamper: make me admin</button>
-            <button class="btn ghost small" type="button" data-act="forge">Forge it with a guessed key</button>
-            <button class="btn ghost small" type="button" data-act="expire">Fast-forward 20 minutes</button>
-            <button class="btn ghost small" type="button" data-act="reset">Get a fresh token</button>
-          </div>
-        </div>
-        <div class="jwt-decoded">
-          <div><h4>Header (decoded)</h4><pre class="code" id="jwt-h" tabindex="0"></pre></div>
-          <div><h4>Payload (decoded)</h4><pre class="code" id="jwt-p" tabindex="0"></pre><p class="jwt-meta" id="jwt-meta"></p></div>
-        </div>
-        <div class="verdict" id="jwt-verdict" role="status" aria-live="polite">
-          <p class="head" id="jwt-head"></p>
-          <ul class="checks" id="jwt-checks"></ul>
-        </div>
-        <p class="jwt-note"><strong>Good to know:</strong> anyone can read a JWT's payload. It is encoded, not encrypted, so never put passwords or secrets in it. The signature is what stops changes. Real systems often use RS256, where a private key signs and a public key verifies, so APIs can check tokens without holding the signing secret.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="services">
     <div class="wrap">
       <p class="eyebrow">Services</p>
@@ -1252,6 +1067,191 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="results">
+    <div class="wrap">
+      <p class="eyebrow">Results</p>
+      <h2>What I've built and kept running</h2>
+      <p class="sec-intro">Integrations that run unattended are what I'm good at. These come from systems I built and maintained, described without client details.</p>
+      <div class="results bento">
+        <div class="result card-x wide"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b class="big">Slow dashboards, made fast</b><span>Caching work that turned a heavy dashboard API from a long wait into a quick response</span></div>
+        <div class="result card-x"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>Connectors I built myself</b><span>Business Central and HubSpot connectors on MWB Connect, a no-code workflow platform: the API calls, logging and checks, built and kept running</span></div>
+        <div class="result card-x"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><b>Failures that fix themselves</b><span>Failed workflows retry with backoff, then alert the owner</span></div>
+        <div class="result card-x"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><b>Problems spotted early</b><span>Monitoring that flags unusual drops or spikes in sync volume</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="live" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Live demo</p>
+      <h2>Real integration, running now <span class="badge-live">Live</span></h2>
+      <p class="sec-intro">This isn't an animation. The button creates a real order in my Shopify development store. Shopify sends a signed webhook to my server, the job goes into a Redis queue, and a worker creates a real contact and deal in HubSpot. You watch every step as it happens. The customer is invented; nothing about you is collected.</p>
+
+      <div class="live">
+        <div class="card">
+          <span class="pill" id="live-pill"><i></i><span>Checking server…</span></span>
+          <label class="opt"><input type="checkbox" id="live-outage"> <span>Simulate a HubSpot outage on the first attempt, so you can watch the automatic retry with backoff</span></label>
+          <button class="btn" id="live-go" type="button" disabled>Place a test order</button>
+          <p class="msg" id="live-msg" role="status"></p>
+          <div class="order" id="live-order"></div>
+          <div class="numbers">
+            <div><b id="live-synced">–</b>orders synced</div>
+            <div><b id="live-retries">–</b>automatic retries</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>What's happening</h3>
+          <ul class="log" id="live-log" role="log" aria-live="polite" aria-label="Live sync steps"><li><span>Place an order to see the real sync steps here.</span></li></ul>
+          <p class="pill" style="margin-top:12px">Source: <a href="https://github.com/asthapandey06/shopify-hubspot-sync">github.com/asthapandey06/shopify-hubspot-sync</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sync">
+    <div class="wrap">
+      <p class="eyebrow">Interactive demo</p>
+      <h2>Two-way sync, simulated</h2>
+      <p class="sec-intro">Change a customer's tier on either side. The sync engine carries it across, ignores the echo of its own writes, settles conflicts and retries when a system is down. The badge below says what you are talking to: a real engine running on a server, or, if that is offline, a simulation of the same logic in your browser. Try to break it.</p>
+      <p class="engine-badge" id="engine-badge" role="status"><i></i><span>Checking for the live engine…</span></p>
+
+      <div class="sync" id="sync-app">
+        <div class="sys" data-side="store">
+          <header>
+            <div><h3>Online store</h3><span class="brand">Shopify</span></div>
+            <span class="state" id="state-store"><i></i><span>Online</span></span>
+          </header>
+          <ul class="rows" id="rows-store"></ul>
+        </div>
+
+        <div class="link" id="link-l" aria-hidden="true"></div>
+
+        <div class="engine">
+          <header><h3>Sync engine</h3></header>
+          <div class="stats">
+            <div class="stat"><b data-stat="synced">0</b><span>changes synced</span></div>
+            <div class="stat"><b data-stat="echoes">0</b><span>echoes ignored (no loops)</span></div>
+            <div class="stat"><b data-stat="conflicts">0</b><span>conflicts settled</span></div>
+            <div class="stat"><b data-stat="retries">0</b><span>automatic retries</span></div>
+          </div>
+          <div>
+            <p class="mini-h">Waiting to be delivered</p>
+            <ul class="queue" id="sync-queue"></ul>
+          </div>
+        </div>
+
+        <div class="link" id="link-r" aria-hidden="true"></div>
+
+        <div class="sys" data-side="crm">
+          <header>
+            <div><h3>CRM</h3><span class="brand">HubSpot</span></div>
+            <span class="state" id="state-crm"><i></i><span>Online</span></span>
+          </header>
+          <ul class="rows" id="rows-crm"></ul>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn ghost small" id="btn-conflict" type="button">Force a conflict</button>
+        <button class="btn ghost small" id="btn-outage" type="button" aria-pressed="false">Simulate CRM outage</button>
+        <label>If both sides change:
+          <select id="policy">
+            <option value="newest">newest change wins</option>
+            <option value="store">store always wins</option>
+            <option value="crm">CRM always wins</option>
+          </select>
+        </label>
+        <button class="btn ghost small" id="btn-reset" type="button">Reset</button>
+      </div>
+      <ul class="log" id="sync-log" role="log" aria-live="polite" aria-label="Sync activity log"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="auth">
+    <div class="wrap">
+      <p class="eyebrow">Security</p>
+      <h2>Secure sign-in, explained</h2>
+      <p class="sec-intro">Two terms get mixed up all the time. OAuth 2.0 is the process that lets one app act for you without ever seeing your password. A JWT is a signed token that proves who you are and what you're allowed to do. I use both in production integrations.</p>
+
+      <div class="vs">
+        <div class="panel">
+          <h3>OAuth 2.0</h3>
+          <p class="kicker">The permission process</p>
+          <dl>
+            <div><dt>Answers</dt><dd>May this app access my data, and which parts?</dd></div>
+            <div><dt>You see it as</dt><dd>“Connect with HubSpot” or “Sign in with Microsoft”</dd></div>
+            <div><dt>The app receives</dt><dd>A short-lived access token and a longer-lived refresh token</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>JWT</h3>
+          <p class="kicker">A signed token</p>
+          <dl>
+            <div><dt>Answers</dt><dd>Is this token genuine, and what does it say about the caller?</dd></div>
+            <div><dt>You see it as</dt><dd>Three dotted parts: header.payload.signature</dd></div>
+            <div><dt>The API checks</dt><dd>The signature, the expiry time, and who it was issued for</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="fit"><strong>How they fit together:</strong> OAuth 2.0 is how an app gets a token. The token is often a JWT. The API then checks the JWT's signature and expiry on every request.</p>
+
+      <h3 class="sub">OAuth 2.0: connecting an account, step by step</h3>
+      <p>The authorization code flow, the standard way to let an app connect to HubSpot, Microsoft or Shopify. Step through it and watch what is sent and why it is safe.</p>
+      <div class="oauth">
+        <div class="oa panel" aria-label="Sequence diagram of the OAuth 2.0 authorization code flow">
+          <div class="oa-actors">
+            <div><b>You</b><span>your browser</span></div>
+            <div><b>My app</b><span>my server</span></div>
+            <div><b>Auth server</b><span>the login page</span></div>
+            <div><b>API</b><span>the data</span></div>
+          </div>
+          <div class="oa-body" id="oa-body"></div>
+        </div>
+        <div class="oa-detail">
+          <div class="oa-steps" id="oa-steps" role="group" aria-label="Choose a step"></div>
+          <h4 id="oa-title"></h4>
+          <p id="oa-text"></p>
+          <pre class="code" id="oa-code" tabindex="0"></pre>
+          <p class="safe" id="oa-safe"></p>
+          <div class="oa-nav">
+            <button class="btn ghost small" id="oa-prev" type="button">Back</button>
+            <button class="btn small" id="oa-next" type="button">Next step</button>
+            <button class="btn ghost small" id="oa-play" type="button">Play</button>
+          </div>
+        </div>
+      </div>
+      <p class="oa-foot">See it in code: my <a href="https://github.com/asthapandey06/integration-starter-kit" target="_blank" rel="noopener">integration-starter-kit</a> implements this flow, plus encrypted token storage and a lock so only one refresh runs at a time. Not every provider supports PKCE yet. When one doesn't, the state check and the client secret kept on my server protect the flow.</p>
+
+      <h3 class="sub">JWT: why a token can be trusted</h3>
+      <p>This token is signed with a secret key that only the server knows. Try to cheat with it and watch the server reject you. The check is really computed in your browser.</p>
+      <div class="jwt" id="jwt">
+        <div class="panel">
+          <code class="jwt-str" id="jwt-str" aria-label="The JSON Web Token"></code>
+          <div class="jwt-legend">
+            <span><i style="background:var(--a2)"></i>Header: how it's signed</span>
+            <span><i style="background:var(--cyan)"></i>Payload: who and what</span>
+            <span><i style="background:var(--amber)"></i>Signature: the proof</span>
+          </div>
+          <div class="jwt-actions">
+            <button class="btn ghost small" type="button" data-act="tamper">Tamper: make me admin</button>
+            <button class="btn ghost small" type="button" data-act="forge">Forge it with a guessed key</button>
+            <button class="btn ghost small" type="button" data-act="expire">Fast-forward 20 minutes</button>
+            <button class="btn ghost small" type="button" data-act="reset">Get a fresh token</button>
+          </div>
+        </div>
+        <div class="jwt-decoded">
+          <div><h4>Header (decoded)</h4><pre class="code" id="jwt-h" tabindex="0"></pre></div>
+          <div><h4>Payload (decoded)</h4><pre class="code" id="jwt-p" tabindex="0"></pre><p class="jwt-meta" id="jwt-meta"></p></div>
+        </div>
+        <div class="verdict" id="jwt-verdict" role="status" aria-live="polite">
+          <p class="head" id="jwt-head"></p>
+          <ul class="checks" id="jwt-checks"></ul>
+        </div>
+        <p class="jwt-note"><strong>Good to know:</strong> anyone can read a JWT's payload. It is encoded, not encrypted, so never put passwords or secrets in it. The signature is what stops changes. Real systems often use RS256, where a private key signs and a public key verifies, so APIs can check tokens without holding the signing secret.</p>
       </div>
     </div>
   </section>
