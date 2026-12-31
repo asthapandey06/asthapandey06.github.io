@@ -762,6 +762,33 @@
   @media (max-height: 480px) and (orientation: landscape) { .hero { padding-top: 84px; } .sec { padding: 56px 0; } }
   @media (max-width: 380px) { .brand { font-size: 0.85rem; } .top .wrap { padding-inline: 4px; } .nav { gap: 6px; } }
   @media (pointer: coarse) { .link-arrow, .contact a:not(.btn) { display: inline-block; padding-block: 8px; } }
+
+  /* Morphing dialog. MIT, from motion-primitives (components/core/morphing-dialog.tsx), Copyright (c) 2024 ibelick */
+  .oc-md { font-family: var(--body); font-size: 16px; line-height: 24px; }
+  .oc-md__trigger { all: unset; box-sizing: border-box; position: relative; cursor: pointer; display: flex; flex-direction: column; width: 100%; overflow: hidden; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; transform-origin: 0 0; }
+  .oc-md__trigger:focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; }
+  .oc-md img { display: block; background: var(--panel-2); transform-origin: 0 0; }
+  .oc-md__trigger img { width: 100%; height: 192px; object-fit: cover; object-position: top; }
+  .oc-md__row { display: flex; flex-grow: 1; align-items: flex-end; justify-content: space-between; padding: 8px 12px; }
+  .oc-md [data-md="title"], .oc-md [data-md="subtitle"] { transform-origin: 0 0; }
+  .oc-md [data-md="title"] { color: var(--text); font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; }
+  .oc-md [data-md="subtitle"] { color: var(--muted); }
+  .oc-md__plus { position: relative; margin-left: 4px; display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; box-sizing: border-box; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); transition: color .15s, background-color .15s; }
+  .oc-md__trigger:hover .oc-md__plus { background: var(--panel-2); color: var(--text); }
+  .oc-md__backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; }
+  .oc-md__layer { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .oc-md__content { pointer-events: auto; position: relative; display: flex; flex-direction: column; width: 500px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box; border: 1px solid var(--line); background: var(--panel); border-radius: 24px; transform-origin: 0 0; }
+  .oc-md__content[hidden] { display: none; }
+  .oc-md__content img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .oc-md__body { padding: 24px; }
+  .oc-md__content [data-md="title"] { font-size: 24px; line-height: 32px; }
+  .oc-md__desc { transform-origin: 50% 50%; }
+  .oc-md__desc p { margin: 8px 0 0; color: var(--muted); }
+  .oc-md__desc ul.tags { margin-top: 14px; }
+  .oc-md__desc a { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--a1); font-weight: 600; text-decoration: underline; }
+  .oc-md__close { all: unset; cursor: pointer; position: absolute; top: 24px; right: 24px; color: var(--text); display: flex; background: rgba(var(--void-rgb), .7); border-radius: 50%; padding: 4px; }
+  .oc-md__close:focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; border-radius: 50%; }
+  body.oc-md-lock { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -1139,20 +1166,46 @@
           <ul class="tags" aria-label="Technologies used"><li>Node.js</li><li>TypeScript</li><li>BullMQ</li><li>Redis</li><li>WooCommerce API</li></ul>
           <a class="link-arrow" href="https://github.com/asthapandey06/catalog-sync" target="_blank" rel="noopener">View code <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
         </article>
-        <article class="proj card-x">
-          <p class="kicker">Website demo &middot; Online store</p>
-          <h3>Oravi Home</h3>
-          <p>A furniture store with real-time 3D and AR product views, fabric options, a cart, coupons and a four-step test checkout. Brand, prices and stock are invented, and no payment is real.</p>
-          <ul class="tags" aria-label="Features"><li>3D &amp; AR views</li><li>Cart &amp; coupons</li><li>Test checkout</li><li>Mobile-first</li></ul>
-          <a class="link-arrow" href="demo-stores/niti-oravi/" target="_blank" rel="noopener">Open demo <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-        </article>
-        <article class="proj card-x">
-          <p class="kicker">Website demo &middot; Local business</p>
-          <h3>Shugam Medical Store</h3>
-          <p>A website for a retail medical store: licence and pharmacist details, a searchable weekly stock list, timings, WhatsApp enquiry and a printable counter QR card. English and Hindi. All details are samples.</p>
-          <ul class="tags" aria-label="Features"><li>Stock search</li><li>WhatsApp enquiry</li><li>Counter QR card</li><li>English &amp; Hindi</li></ul>
-          <a class="link-arrow" href="demo-stores/shugam-medical/" target="_blank" rel="noopener">Open demo <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-        </article>
+        <div class="oc-md" data-morphing-dialog data-bounce="0.05" data-duration="0.25">
+          <button class="oc-md__trigger" id="md-open-1" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Oravi Home">
+            <img data-md="image" src="assets/demo-oravi.webp" alt="Oravi Home demo store, home page with a 3D velvet sofa" loading="lazy">
+            <span class="oc-md__row"><span><span data-md="title" style="display:block">Oravi Home</span><span data-md="subtitle" style="display:block">Online store demo, 2026</span></span>
+              <span class="oc-md__plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></span>
+          </button>
+          <div class="oc-md__content" role="dialog" aria-modal="true" aria-label="Oravi Home" hidden>
+            <img data-md="image" src="assets/demo-oravi.webp" alt="Oravi Home demo store, home page with a 3D velvet sofa">
+            <div class="oc-md__body">
+              <div data-md="title">Oravi Home</div>
+              <div data-md="subtitle">Online store demo, 2026</div>
+              <div class="oc-md__desc">
+                <p>A furniture store with real-time 3D and AR product views, fabric options, a cart, coupons and a four-step test checkout.</p>
+                <p>Brand, prices and stock are invented, and no payment is real.</p>
+                <ul class="tags" aria-label="Features"><li>3D &amp; AR views</li><li>Cart &amp; coupons</li><li>Test checkout</li><li>Mobile-first</li></ul>
+                <a href="demo-stores/niti-oravi/" target="_blank" rel="noopener">Open demo <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="oc-md" data-morphing-dialog data-bounce="0.05" data-duration="0.25">
+          <button class="oc-md__trigger" id="md-open-2" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Shugam Medical Store">
+            <img data-md="image" src="assets/demo-shugam.webp" alt="Shugam Medical Store demo website, home page" loading="lazy">
+            <span class="oc-md__row"><span><span data-md="title" style="display:block">Shugam Medical Store</span><span data-md="subtitle" style="display:block">Local business website demo, 2026</span></span>
+              <span class="oc-md__plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></span>
+          </button>
+          <div class="oc-md__content" role="dialog" aria-modal="true" aria-label="Shugam Medical Store" hidden>
+            <img data-md="image" src="assets/demo-shugam.webp" alt="Shugam Medical Store demo website, home page">
+            <div class="oc-md__body">
+              <div data-md="title">Shugam Medical Store</div>
+              <div data-md="subtitle">Local business website demo, 2026</div>
+              <div class="oc-md__desc">
+                <p>A website for a retail medical store: licence and pharmacist details, a searchable weekly stock list, timings, WhatsApp enquiry and a printable counter QR card.</p>
+                <p>Available in Hindi and English. All details are samples.</p>
+                <ul class="tags" aria-label="Features"><li>Stock search</li><li>WhatsApp enquiry</li><li>Counter QR card</li><li>English &amp; Hindi</li></ul>
+                <a href="demo-stores/shugam-medical/" target="_blank" rel="noopener">Open demo <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2304,6 +2357,119 @@
   }
   document.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; px=e.clientX; py=e.clientY; if(!queued){queued=true;requestAnimationFrame(run);} },{passive:true});
   document.addEventListener('pointerleave',function(){ document.querySelectorAll('.btn').forEach(function(b){b.style.removeProperty('--mx');b.style.removeProperty('--my');}); });
+})();
+</script>
+<script>
+/* Morphing dialog. MIT, from motion-primitives (components/core/morphing-dialog.tsx), Copyright (c) 2024 ibelick */
+/* Shared-layout morph (Motion layoutId): card and dialog are one box springing between layouts, and so are the
+   [data-md] image/title/subtitle. Arriving side fades in (circOut, first half), leaving side fades out (0.5-0.95).
+   Description: {opacity 0, scale .8, y 100} -> {1, 1, 0}. Spring: Motion's bounce/duration solver (0.05, 0.25 s). */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEYS = ['image', 'title', 'subtitle'];
+  function findSpring(bounce, dur) {
+    var z = Math.min(1, Math.max(.05, 1 - bounce)), d = Math.min(10, Math.max(.01, dur)), env, der, w = 5 / d;
+    if (z < 1) {
+      env = function (f) { return .001 - (z / Math.sqrt(1 - z * z)) * Math.exp(-f * z * d); };
+      der = function (f) { var fac = -env(f) + .001 > 0 ? -1 : 1; return fac * (-z * z * f * f * d) * Math.exp(-f * z * d) / (f * f * Math.sqrt(1 - z * z)); };
+    } else {
+      env = function (f) { return -.001 + Math.exp(-f * d) * (f * d + 1); };
+      der = function (f) { return -Math.exp(-f * d) * f * d * d; };
+    }
+    for (var i = 1; i < 12; i++) w = w - env(w) / der(w);
+    return { k: w * w, c: 2 * z * w };
+  }
+  function rect(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  function lerp(a, b, t) { return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t, h: a.h + (b.h - a.h) * t }; }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function circOut(p) { return Math.sqrt(1 - (1 - p) * (1 - p)); }
+  function init(root) {
+    var trig = root.querySelector('.oc-md__trigger'), content = root.querySelector('.oc-md__content');
+    var desc = content.querySelector('.oc-md__desc'), close = content.querySelector('.oc-md__close');
+    if (!close) { /* default close: lucide X, 24px, top-6 right-6 */
+      close = document.createElement('button'); close.type = 'button'; close.className = 'oc-md__close'; close.setAttribute('aria-label', 'Close dialog');
+      close.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+      content.appendChild(close);
+    }
+    var S = findSpring(parseFloat(root.getAttribute('data-bounce') || '0.05'), parseFloat(root.getAttribute('data-duration') || '0.25'));
+    var layer = document.createElement('div'); layer.className = 'oc-md oc-md__layer';
+    var backdrop = document.createElement('div'); backdrop.className = 'oc-md__backdrop';
+    var sides = { t: { root: trig, r: 12 }, c: { root: content, r: 24 } };
+    KEYS.forEach(function (k) { sides.t[k] = trig.querySelector('[data-md="' + k + '"]'); sides.c[k] = content.querySelector('[data-md="' + k + '"]'); });
+    var open = false, p = 1, v = 0, raf = 0, last = 0, from = null, to = null, cur = null, lead = 't', rFrom = 12;
+    function all(fn) { ['t', 'c'].forEach(function (s) { fn(sides[s].root); KEYS.forEach(function (k) { if (sides[s][k]) fn(sides[s][k]); }); }); }
+    function measure(s) { var o = { root: rect(sides[s].root) }; KEYS.forEach(function (k) { if (sides[s][k]) o[k] = rect(sides[s][k]); }); return o; }
+    /* put every element of side s at the current boxes, correcting for its parent's scale */
+    function project(s, nat) {
+      var C = cur.root, N = nat.root, sx = C.w / N.w, sy = C.h / N.h, el = sides[s].root, r = rFrom + (sides[lead].r - rFrom) * p;
+      el.style.transform = 'translate(' + (C.x - N.x) + 'px,' + (C.y - N.y) + 'px) scale(' + sx + ',' + sy + ')';
+      el.style.borderRadius = Math.max(0, r / sx) + 'px / ' + Math.max(0, r / sy) + 'px';
+      KEYS.forEach(function (k) {
+        var e = sides[s][k]; if (!e || !cur[k]) return;
+        var c = cur[k], n = nat[k];
+        e.style.transform = 'translate(' + ((c.x - C.x) / sx - (n.x - N.x)) + 'px,' + ((c.y - C.y) / sy - (n.y - N.y)) + 'px) scale(' + c.w / (n.w * sx) + ',' + c.h / (n.h * sy) + ')';
+      });
+    }
+    var nat = {};
+    function paint() {
+      cur = { root: lerp(from.root, to.root, p) };
+      KEYS.forEach(function (k) { if (from[k] && to[k]) cur[k] = lerp(from[k], to[k], p); });
+      project('t', nat.t); project('c', nat.c);
+      var inO = circOut(clamp(p / .5)), outO = 1 - clamp((p - .5) / .45);
+      sides[lead].root.style.opacity = inO; sides[lead === 't' ? 'c' : 't'].root.style.opacity = outO;
+      var q = open ? p : 1 - p; /* 0 = closed, 1 = open */
+      backdrop.style.opacity = clamp(q);
+      desc.style.opacity = clamp(q);
+      desc.style.transform = 'translateY(' + 100 * (1 - q) + 'px) scale(' + (.8 + .2 * q) + ')';
+    }
+    function settle() {
+      all(function (e) { e.style.transform = ''; e.style.opacity = ''; e.style.borderRadius = ''; });
+      desc.style.transform = desc.style.opacity = '';
+      if (open) trig.style.visibility = 'hidden';
+      else { content.hidden = true; layer.remove(); backdrop.remove(); root.appendChild(content); document.body.classList.remove('oc-md-lock'); }
+    }
+    function frame(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      var n = Math.max(1, Math.ceil(dt / .001)), h = dt / n;
+      for (var i = 0; i < n; i++) { v += (S.k * (1 - p) - S.c * v) * h; p += v * h; }
+      if (Math.abs(1 - p) < .001 && Math.abs(v) < .01) { p = 1; raf = 0; paint(); settle(); return; }
+      paint();
+      raf = requestAnimationFrame(frame);
+    }
+    function toggle(want) {
+      if (want === open) return;
+      var mid = raf && cur, start = mid ? cur : null, r0 = mid ? rFrom + (sides[lead].r - rFrom) * p : null;
+      open = want; lead = want ? 'c' : 't';
+      trig.setAttribute('aria-expanded', String(want));
+      if (want) {
+        document.body.classList.add('oc-md-lock');
+        content.hidden = false; layer.appendChild(content); document.body.appendChild(backdrop); document.body.appendChild(layer);
+      }
+      trig.style.visibility = '';
+      all(function (e) { e.style.transform = ''; e.style.borderRadius = ''; });
+      desc.style.transform = '';
+      nat.t = measure('t'); nat.c = measure('c');
+      from = start || (want ? nat.t : nat.c); to = want ? nat.c : nat.t;
+      rFrom = r0 === null ? sides[want ? 't' : 'c'].r : r0;
+      p = 0; v = 0;
+      if (reduce) { p = 1; paint(); settle(); } else { paint(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+      if (want) { var f = content.querySelector('a[href], button'); if (f) f.focus({ preventScroll: true }); }
+      else trig.focus({ preventScroll: true });
+    }
+    trig.addEventListener('click', function () { toggle(!open); });
+    close.addEventListener('click', function () { toggle(false); });
+    document.addEventListener('keydown', function (e) {
+      if (!open) return;
+      if (e.key === 'Escape') toggle(false);
+      if (e.key === 'Tab') {
+        var f = content.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    });
+    ['mousedown', 'touchstart'].forEach(function (t) { document.addEventListener(t, function (e) { if (open && !content.contains(e.target)) toggle(false); }); });
+  }
+  document.querySelectorAll('[data-morphing-dialog]').forEach(init);
 })();
 </script>
 </body>
